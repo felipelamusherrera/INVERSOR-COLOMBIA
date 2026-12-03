@@ -6,7 +6,7 @@ import {
   Bot,
   Grid,
   ArrowRightLeft,
-  Sparkles,
+  Terminal,
   Users,
   LogOut,
   ChevronRight,
@@ -39,10 +39,7 @@ function getActiveAlertsCount(): number {
 }
 
 /**
- * Vista móvil "Perfil" inspirada en la pantalla Profile de Skyward:
- * - Cabecera de identidad del inversionista + botón de seguridad/contraseña
- * - Tira de 3 métricas clave (En Cartera · Alertas Activas · Universo Activo)
- * - Menú agrupado de Cuenta y Módulos Avanzados
+ * Vista móvil "Perfil" (Cinematic Noir 0px + Carmesí #ef4444).
  */
 export const MobileProfileView: React.FC<MobileProfileViewProps> = ({
   stocksCount,
@@ -61,12 +58,13 @@ export const MobileProfileView: React.FC<MobileProfileViewProps> = ({
     user?.email?.split('@')[0] ||
     'Inversionista';
 
-  const initials = displayName
-    .split(' ')
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((part) => part[0]?.toUpperCase() || '')
-    .join('') || 'IC';
+  const initials =
+    displayName
+      .split(' ')
+      .filter(Boolean)
+      .slice(0, 2)
+      .map((part) => part[0]?.toUpperCase() || '')
+      .join('') || 'IC';
 
   const locationLabel = [profile?.city, profile?.country].filter(Boolean).join(', ') || 'Colombia';
 
@@ -76,7 +74,6 @@ export const MobileProfileView: React.FC<MobileProfileViewProps> = ({
       title: 'Screener Acciones',
       subtitle: 'Filtros cuantitativos y vistas favoritas',
       icon: Layers,
-      color: '#34d399',
       onClick: () => onNavigateTab('screener'),
     },
     {
@@ -84,7 +81,6 @@ export const MobileProfileView: React.FC<MobileProfileViewProps> = ({
       title: 'Estrategia IA & Simulador',
       subtitle: 'Top 3 diario y gestión de capital',
       icon: Bot,
-      color: '#38bdf8',
       onClick: () => onNavigateTab('ai-strategy'),
     },
     {
@@ -92,7 +88,6 @@ export const MobileProfileView: React.FC<MobileProfileViewProps> = ({
       title: 'Mapa Sectorial (Maps)',
       subtitle: 'Heatmap visual de Wall Street',
       icon: Grid,
-      color: '#a78bfa',
       onClick: () => onNavigateTab('maps'),
     },
     {
@@ -100,15 +95,13 @@ export const MobileProfileView: React.FC<MobileProfileViewProps> = ({
       title: 'Comparador de Pares',
       subtitle: 'Compara múltiplos frente a frente',
       icon: ArrowRightLeft,
-      color: '#fbbf24',
       onClick: () => onNavigateTab('peers'),
     },
     {
       id: 'agent',
       title: 'Agente Inversor IA',
-      subtitle: 'Asistente cuantitativo en vivo',
-      icon: Sparkles,
-      color: '#10b981',
+      subtitle: 'Terminal conversacional en vivo',
+      icon: Terminal,
       onClick: onOpenAgentDrawer,
     },
   ];
@@ -119,7 +112,7 @@ export const MobileProfileView: React.FC<MobileProfileViewProps> = ({
       style={{
         maxWidth: '720px',
         margin: '0 auto',
-        padding: '14px 14px 28px 14px',
+        padding: '16px 14px 30px 14px',
       }}
     >
       <PasswordResetModal
@@ -128,32 +121,30 @@ export const MobileProfileView: React.FC<MobileProfileViewProps> = ({
         isRecoveryMode={false}
       />
 
-      {/* Tarjeta de Identidad */}
+      {/* Identidad Editorial Noir */}
       <div
-        className="glass-panel"
         style={{
           padding: '20px 18px',
-          borderRadius: '18px',
-          marginBottom: '14px',
-          background: 'linear-gradient(155deg, rgba(16, 28, 52, 0.94) 0%, rgba(10, 15, 28, 0.98) 100%)',
-          border: '1px solid rgba(56, 189, 248, 0.22)',
+          marginBottom: '16px',
+          background: '#09090b',
+          border: '1px solid rgba(255, 255, 255, 0.16)',
+          borderTop: '2px solid #ef4444',
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: '14px', marginBottom: '16px' }}>
           <div
+            className="font-mono"
             style={{
-              width: '56px',
-              height: '56px',
-              borderRadius: '18px',
-              background: 'linear-gradient(135deg, #10b981 0%, #06b6d4 100%)',
+              width: '54px',
+              height: '54px',
+              background: '#ef4444',
+              color: '#000000',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
               fontSize: '1.15rem',
               fontWeight: 900,
-              color: '#fff',
               flexShrink: 0,
-              boxShadow: '0 8px 20px rgba(16, 185, 129, 0.3)',
             }}
           >
             {initials}
@@ -161,10 +152,11 @@ export const MobileProfileView: React.FC<MobileProfileViewProps> = ({
 
           <div style={{ minWidth: 0, flex: 1 }}>
             <div
+              className="font-display"
               style={{
-                fontSize: '1.12rem',
+                fontSize: '1.14rem',
                 fontWeight: 800,
-                color: '#fff',
+                color: '#ffffff',
                 whiteSpace: 'nowrap',
                 overflow: 'hidden',
                 textOverflow: 'ellipsis',
@@ -176,35 +168,37 @@ export const MobileProfileView: React.FC<MobileProfileViewProps> = ({
               style={{
                 display: 'flex',
                 alignItems: 'center',
-                gap: '6px',
+                gap: '8px',
                 flexWrap: 'wrap',
-                marginTop: '4px',
+                marginTop: '5px',
               }}
             >
               <span
+                className="font-mono"
                 style={{
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: '4px',
-                  fontSize: '0.7rem',
+                  fontSize: '0.64rem',
+                  letterSpacing: '0.08em',
+                  textTransform: 'uppercase',
                   fontWeight: 800,
-                  color: '#34d399',
-                  background: 'rgba(16, 185, 129, 0.14)',
-                  border: '1px solid rgba(16, 185, 129, 0.3)',
-                  padding: '2px 8px',
-                  borderRadius: '999px',
+                  color: '#ef4444',
+                  border: '1px solid rgba(239, 68, 68, 0.45)',
+                  padding: '2px 7px',
                 }}
               >
                 <ShieldCheck size={11} />
-                {isAdmin ? 'Admin Pro Quant' : 'Miembro Pro Quant'}
+                {isAdmin ? 'Admin Quant' : 'Miembro Quant'}
               </span>
               <span
+                className="font-mono"
                 style={{
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: '3px',
-                  fontSize: '0.72rem',
-                  color: 'var(--text-secondary)',
+                  fontSize: '0.7rem',
+                  color: '#a1a1aa',
                 }}
               >
                 <MapPin size={11} /> {locationLabel}
@@ -221,73 +215,70 @@ export const MobileProfileView: React.FC<MobileProfileViewProps> = ({
             width: '100%',
             justifyContent: 'center',
             padding: '10px 14px',
-            borderRadius: '11px',
-            fontSize: '0.8rem',
+            fontSize: '0.76rem',
+            letterSpacing: '0.08em',
+            textTransform: 'uppercase',
             fontWeight: 700,
           }}
         >
-          <KeyRound size={14} color="#38bdf8" />
-          Cambiar Contraseña y Seguridad
+          <KeyRound size={14} color="#ef4444" />
+          Seguridad y Contraseña
         </button>
       </div>
 
-      {/* 3 Métricas Clave (Patrón Skyward: Flights · Miles · Countries) */}
+      {/* Stats Grid Noir (Heavy 800 + Red Labels + 0px) */}
       <div
         style={{
           display: 'grid',
           gridTemplateColumns: 'repeat(3, 1fr)',
-          gap: '10px',
-          marginBottom: '18px',
+          border: '1px solid rgba(255, 255, 255, 0.14)',
+          background: '#09090b',
+          marginBottom: '20px',
         }}
       >
         {[
-          { label: 'En Cartera', value: String(watchlistCount), color: '#34d399' },
-          { label: 'Alertas', value: String(activeAlertsCount), color: '#fbbf24' },
-          { label: 'Acciones', value: stocksCount.toLocaleString('es-CO'), color: '#38bdf8' },
-        ].map((metric) => (
+          { label: 'CARTERA', value: String(watchlistCount) },
+          { label: 'ALERTAS', value: String(activeAlertsCount) },
+          { label: 'ACCIONES', value: stocksCount.toLocaleString('es-CO') },
+        ].map((metric, idx) => (
           <div
             key={metric.label}
-            className="glass-panel"
             style={{
-              padding: '12px 10px',
-              borderRadius: '14px',
+              padding: '14px 8px',
               textAlign: 'center',
+              borderLeft: idx > 0 ? '1px solid rgba(255, 255, 255, 0.1)' : 'none',
             }}
           >
-            <div
-              className="font-mono"
-              style={{ fontSize: '1.15rem', fontWeight: 900, color: metric.color }}
-            >
+            <div className="font-mono" style={{ fontSize: '1.22rem', fontWeight: 900, color: '#ffffff' }}>
               {metric.value}
             </div>
-            <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', marginTop: '2px', fontWeight: 600 }}>
+            <div className="font-mono" style={{ fontSize: '0.62rem', color: '#ef4444', marginTop: '3px', fontWeight: 700, letterSpacing: '0.12em' }}>
               {metric.label}
             </div>
           </div>
         ))}
       </div>
 
-      {/* Sección Cuenta */}
+      {/* Cuenta */}
       <div
+        className="font-mono"
         style={{
-          fontSize: '0.74rem',
+          fontSize: '0.68rem',
           fontWeight: 800,
           textTransform: 'uppercase',
-          letterSpacing: '0.06em',
-          color: 'var(--text-muted)',
+          letterSpacing: '0.14em',
+          color: '#ef4444',
           marginBottom: '8px',
-          paddingLeft: '4px',
         }}
       >
-        Cuenta
+        01 / Cuenta
       </div>
 
       <div
-        className="glass-panel"
         style={{
-          borderRadius: '16px',
-          overflow: 'hidden',
-          marginBottom: '18px',
+          background: '#09090b',
+          border: '1px solid rgba(255, 255, 255, 0.12)',
+          marginBottom: '20px',
         }}
       >
         <button
@@ -302,90 +293,74 @@ export const MobileProfileView: React.FC<MobileProfileViewProps> = ({
             alignItems: 'center',
             justifyContent: 'space-between',
             cursor: 'pointer',
-            color: '#fff',
+            color: '#ffffff',
             textAlign: 'left',
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-            <div
-              style={{
-                width: '36px',
-                height: '36px',
-                borderRadius: '10px',
-                background: 'rgba(6, 182, 212, 0.14)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-              }}
-            >
-              <User size={17} color="#38bdf8" />
-            </div>
+            <User size={17} color="#ef4444" />
             <div>
               <div style={{ fontSize: '0.86rem', fontWeight: 700 }}>Información Personal</div>
-              <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>
+              <div style={{ fontSize: '0.72rem', color: '#71717a' }}>
                 {profile?.email || user?.email || 'Cuenta verificada'}
               </div>
             </div>
           </div>
-          {showPersonalInfo ? (
-            <ChevronDown size={16} color="var(--text-muted)" />
-          ) : (
-            <ChevronRight size={16} color="var(--text-muted)" />
-          )}
+          {showPersonalInfo ? <ChevronDown size={16} color="#71717a" /> : <ChevronRight size={16} color="#71717a" />}
         </button>
 
         {showPersonalInfo && (
           <div
+            className="font-mono"
             style={{
-              padding: '0 16px 14px 16px',
-              borderTop: '1px solid rgba(255, 255, 255, 0.05)',
+              padding: '12px 16px 14px 16px',
+              borderTop: '1px solid rgba(255, 255, 255, 0.08)',
               display: 'flex',
               flexDirection: 'column',
               gap: '8px',
-              fontSize: '0.78rem',
-              color: 'var(--text-secondary)',
-              paddingTop: '12px',
+              fontSize: '0.74rem',
+              color: '#a1a1aa',
+              background: '#000000',
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <Mail size={14} color="var(--text-muted)" />
+              <Mail size={13} color="#ef4444" />
               <span>{profile?.email || user?.email || '—'}</span>
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <FileText size={14} color="var(--text-muted)" />
+              <FileText size={13} color="#ef4444" />
               <span>
                 {profile?.document_type || 'ID'}: {profile?.document_number || 'No registrado'}
               </span>
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <Phone size={14} color="var(--text-muted)" />
+              <Phone size={13} color="#ef4444" />
               <span>{profile?.phone || 'No registrado'}</span>
             </div>
           </div>
         )}
       </div>
 
-      {/* Sección Módulos y Herramientas */}
+      {/* Módulos */}
       <div
+        className="font-mono"
         style={{
-          fontSize: '0.74rem',
+          fontSize: '0.68rem',
           fontWeight: 800,
           textTransform: 'uppercase',
-          letterSpacing: '0.06em',
-          color: 'var(--text-muted)',
+          letterSpacing: '0.14em',
+          color: '#ef4444',
           marginBottom: '8px',
-          paddingLeft: '4px',
         }}
       >
-        Módulos de Análisis
+        02 / Módulos de Análisis
       </div>
 
       <div
-        className="glass-panel"
         style={{
-          borderRadius: '16px',
-          overflow: 'hidden',
-          marginBottom: '18px',
+          background: '#09090b',
+          border: '1px solid rgba(255, 255, 255, 0.12)',
+          marginBottom: '20px',
         }}
       >
         {toolItems.map((item, idx) => {
@@ -399,39 +374,24 @@ export const MobileProfileView: React.FC<MobileProfileViewProps> = ({
                 width: '100%',
                 background: 'transparent',
                 border: 'none',
-                borderTop: idx > 0 ? '1px solid rgba(255, 255, 255, 0.05)' : 'none',
+                borderTop: idx > 0 ? '1px solid rgba(255, 255, 255, 0.08)' : 'none',
                 padding: '13px 16px',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'space-between',
                 cursor: 'pointer',
-                color: '#fff',
+                color: '#ffffff',
                 textAlign: 'left',
               }}
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                <div
-                  style={{
-                    width: '36px',
-                    height: '36px',
-                    borderRadius: '10px',
-                    background: 'rgba(255, 255, 255, 0.05)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    flexShrink: 0,
-                  }}
-                >
-                  <Icon size={17} color={item.color} />
-                </div>
+                <Icon size={17} color="#ef4444" />
                 <div>
                   <div style={{ fontSize: '0.86rem', fontWeight: 700 }}>{item.title}</div>
-                  <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>
-                    {item.subtitle}
-                  </div>
+                  <div style={{ fontSize: '0.72rem', color: '#71717a' }}>{item.subtitle}</div>
                 </div>
               </div>
-              <ChevronRight size={16} color="var(--text-muted)" />
+              <ChevronRight size={16} color="#71717a" />
             </button>
           );
         })}
@@ -442,42 +402,30 @@ export const MobileProfileView: React.FC<MobileProfileViewProps> = ({
             onClick={() => onNavigateTab('user-admin')}
             style={{
               width: '100%',
-              background: 'rgba(6, 182, 212, 0.06)',
+              background: 'rgba(239, 68, 68, 0.08)',
               border: 'none',
-              borderTop: '1px solid rgba(255, 255, 255, 0.06)',
+              borderTop: '1px solid rgba(239, 68, 68, 0.35)',
               padding: '13px 16px',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between',
               cursor: 'pointer',
-              color: '#fff',
+              color: '#ffffff',
               textAlign: 'left',
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-              <div
-                style={{
-                  width: '36px',
-                  height: '36px',
-                  borderRadius: '10px',
-                  background: 'rgba(6, 182, 212, 0.16)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                }}
-              >
-                <Users size={17} color="#38bdf8" />
-              </div>
+              <Users size={17} color="#ef4444" />
               <div>
-                <div style={{ fontSize: '0.86rem', fontWeight: 800, color: '#38bdf8' }}>
+                <div style={{ fontSize: '0.86rem', fontWeight: 800, color: '#ef4444' }}>
                   Gestión de Usuarios (Admin)
                 </div>
-                <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>
+                <div style={{ fontSize: '0.72rem', color: '#a1a1aa' }}>
                   Control de accesos, roles y estados
                 </div>
               </div>
             </div>
-            <ChevronRight size={16} color="#38bdf8" />
+            <ChevronRight size={16} color="#ef4444" />
           </button>
         )}
       </div>
@@ -486,15 +434,17 @@ export const MobileProfileView: React.FC<MobileProfileViewProps> = ({
       <button
         type="button"
         onClick={() => signOut()}
+        className="font-mono"
         style={{
           width: '100%',
           padding: '13px 16px',
-          borderRadius: '14px',
-          background: 'rgba(244, 63, 94, 0.10)',
-          border: '1px solid rgba(244, 63, 94, 0.28)',
-          color: '#fda4af',
-          fontSize: '0.86rem',
+          background: '#000000',
+          border: '1px solid #ef4444',
+          color: '#ef4444',
+          fontSize: '0.78rem',
           fontWeight: 800,
+          letterSpacing: '0.1em',
+          textTransform: 'uppercase',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
@@ -502,7 +452,7 @@ export const MobileProfileView: React.FC<MobileProfileViewProps> = ({
           cursor: 'pointer',
         }}
       >
-        <LogOut size={16} />
+        <LogOut size={15} />
         Cerrar Sesión
       </button>
     </div>

@@ -18,6 +18,7 @@ import {
 import type { StockRecord } from '../types/stock';
 import { useAuth } from '../context/AuthContext';
 import { useViewport } from '../context/ViewportContext';
+import { BrandLogo } from './BrandLogo';
 import { toast } from 'sonner';
 
 interface NavbarProps {
@@ -153,9 +154,9 @@ export const Navbar: React.FC<NavbarProps> = ({
           top: 'calc(100% + 6px)',
           left: 0,
           right: 0,
-          background: '#0f172a',
+          background: '#09090b',
           border: '1px solid var(--border-medium)',
-          borderRadius: '10px',
+          borderRadius: '0px',
           boxShadow: 'var(--shadow-lg)',
           overflow: 'hidden',
           zIndex: 120,
@@ -206,14 +207,12 @@ export const Navbar: React.FC<NavbarProps> = ({
         position: 'sticky',
         top: 0,
         zIndex: 50,
-        background: 'rgba(7, 9, 14, 0.94)',
-        backdropFilter: 'blur(16px)',
-        WebkitBackdropFilter: 'blur(16px)',
+        background: 'rgba(0, 0, 0, 0.94)',
         borderBottom: '1px solid var(--border-subtle)',
       }}
     >
       {/* ============================================================
-          MODO CELULAR (< 768px): HEADER COMPACTO DE 1 FILA (~54px)
+          MODO CELULAR (< 768px): HEADER COMPACTO NOIR DE 1 FILA
           ============================================================ */}
       {isMobile ? (
         <div ref={searchWrapperRef} style={{ padding: '8px 12px' }}>
@@ -226,93 +225,48 @@ export const Navbar: React.FC<NavbarProps> = ({
               minHeight: '38px',
             }}
           >
-            {/* Marca Compacta + Punto de Mercado */}
+            {/* Marca Compacta + Indicador de Mercado */}
             <div
               style={{
                 display: 'flex',
                 alignItems: 'center',
-                gap: '8px',
+                gap: '10px',
                 cursor: 'pointer',
                 minWidth: 0,
               }}
               onClick={() => setCurrentTab('dashboard')}
             >
+              <BrandLogo size="sm" compact />
+
               <div
                 style={{
-                  width: '32px',
-                  height: '32px',
-                  borderRadius: '8px',
-                  background: 'linear-gradient(135deg, #10b981, #06b6d4)',
                   display: 'flex',
                   alignItems: 'center',
-                  justifyContent: 'center',
-                  boxShadow: '0 0 12px rgba(16, 185, 129, 0.35)',
-                  flexShrink: 0,
+                  gap: '4px',
+                  fontSize: '0.62rem',
+                  color: 'var(--text-muted)',
+                  whiteSpace: 'nowrap',
                 }}
               >
-                <BarChart3 size={17} color="#ffffff" />
-              </div>
-
-              <div style={{ minWidth: 0 }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
-                  <span
-                    style={{
-                      fontWeight: 800,
-                      fontSize: '0.88rem',
-                      letterSpacing: '-0.02em',
-                      color: '#fff',
-                      whiteSpace: 'nowrap',
-                    }}
-                  >
-                    INVERSOR<span style={{ color: 'var(--accent-green)' }}> CO</span>
-                  </span>
-                  <span
-                    style={{
-                      fontSize: '0.55rem',
-                      fontWeight: 800,
-                      background: 'rgba(16, 185, 129, 0.15)',
-                      color: 'var(--accent-green)',
-                      padding: '1px 4px',
-                      borderRadius: '4px',
-                      border: '1px solid rgba(16, 185, 129, 0.3)',
-                    }}
-                  >
-                    PRO
-                  </span>
-                </div>
-
-                {/* Indicador compacto de Wall Street */}
-                <div
+                <span
                   style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '4px',
-                    fontSize: '0.62rem',
-                    color: 'var(--text-muted)',
-                    whiteSpace: 'nowrap',
+                    width: '6px',
+                    height: '6px',
+                    background: isMarketOpen ? '#ef4444' : '#71717a',
+                    display: 'inline-block',
+                  }}
+                />
+                <span
+                  className="font-mono"
+                  style={{
+                    fontWeight: 700,
+                    color: isMarketOpen ? '#ffffff' : '#71717a',
                   }}
                 >
-                  <span
-                    style={{
-                      width: '6px',
-                      height: '6px',
-                      borderRadius: '50%',
-                      background: isMarketOpen ? 'var(--accent-green)' : 'var(--accent-amber)',
-                      boxShadow: isMarketOpen ? '0 0 5px #10b981' : '0 0 5px #f59e0b',
-                      display: 'inline-block',
-                    }}
-                  />
-                  <span
-                    style={{
-                      fontWeight: 700,
-                      color: isMarketOpen ? 'var(--accent-green)' : 'var(--accent-amber)',
-                    }}
-                  >
                     {isMarketOpen ? 'Abierto' : 'Cerrado'}
                   </span>
                   <span>• {marketTimeShort} EST</span>
                 </div>
-              </div>
             </div>
 
             {/* Acciones Derecha: Botón Lupa + Avatar + Salir */}
@@ -324,14 +278,14 @@ export const Navbar: React.FC<NavbarProps> = ({
                 style={{
                   width: '34px',
                   height: '34px',
-                  borderRadius: '8px',
+                  borderRadius: '0px',
                   background: mobileSearchOpen
-                    ? 'rgba(16, 185, 129, 0.18)'
+                    ? 'rgba(239, 68, 68, 0.16)'
                     : 'var(--bg-surface)',
                   border: mobileSearchOpen
-                    ? '1px solid rgba(16, 185, 129, 0.45)'
+                    ? '1px solid #ef4444'
                     : '1px solid var(--border-subtle)',
-                  color: mobileSearchOpen ? '#34d399' : '#e2e8f0',
+                  color: mobileSearchOpen ? '#ef4444' : '#ffffff',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -347,9 +301,9 @@ export const Navbar: React.FC<NavbarProps> = ({
                     display: 'flex',
                     alignItems: 'center',
                     gap: '5px',
-                    background: 'var(--bg-surface)',
+                    background: '#09090b',
                     padding: '3px 6px',
-                    borderRadius: '8px',
+                    borderRadius: '0px',
                     border: '1px solid var(--border-subtle)',
                   }}
                 >
@@ -357,11 +311,9 @@ export const Navbar: React.FC<NavbarProps> = ({
                     style={{
                       width: '25px',
                       height: '25px',
-                      borderRadius: '6px',
-                      background: isAdmin
-                        ? 'linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%)'
-                        : 'linear-gradient(135deg, #10b981 0%, #059669 100%)',
-                      color: '#fff',
+                      borderRadius: '0px',
+                      background: isAdmin ? '#ef4444' : '#ffffff',
+                      color: '#000000',
                       fontWeight: 800,
                       fontSize: '0.7rem',
                       display: 'flex',
@@ -471,61 +423,17 @@ export const Navbar: React.FC<NavbarProps> = ({
             flexWrap: 'wrap',
           }}
         >
-          {/* Logo / Marca */}
+          {/* Logo / Marca Editorial Noir */}
           <div
             style={{
               display: 'flex',
               alignItems: 'center',
-              gap: '10px',
               cursor: 'pointer',
               flexShrink: 0,
             }}
             onClick={() => setCurrentTab('dashboard')}
           >
-            <div
-              style={{
-                width: '36px',
-                height: '36px',
-                borderRadius: '9px',
-                background: 'linear-gradient(135deg, #10b981, #06b6d4)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                boxShadow: '0 0 16px rgba(16, 185, 129, 0.35)',
-              }}
-            >
-              <BarChart3 size={20} color="#ffffff" />
-            </div>
-            <div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                <span
-                  style={{
-                    fontWeight: 800,
-                    fontSize: '1.02rem',
-                    letterSpacing: '-0.02em',
-                    color: '#fff',
-                  }}
-                >
-                  INVERSOR<span style={{ color: 'var(--accent-green)' }}> COLOMBIA</span>
-                </span>
-                <span
-                  style={{
-                    fontSize: '0.62rem',
-                    fontWeight: 700,
-                    background: 'rgba(16, 185, 129, 0.15)',
-                    color: 'var(--accent-green)',
-                    padding: '1px 5px',
-                    borderRadius: '4px',
-                    border: '1px solid rgba(16, 185, 129, 0.3)',
-                  }}
-                >
-                  PRO QUANT
-                </span>
-              </div>
-              <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)' }}>
-                Inteligencia Cuantitativa de Mercados
-              </div>
-            </div>
+            <BrandLogo size="md" showSubtitle />
           </div>
 
           {/* Buscador Rápido de Tickers */}
@@ -543,9 +451,9 @@ export const Navbar: React.FC<NavbarProps> = ({
               style={{
                 display: 'flex',
                 alignItems: 'center',
-                background: 'var(--bg-surface)',
+                background: '#09090b',
                 border: '1px solid var(--border-subtle)',
-                borderRadius: '8px',
+                borderRadius: '0px',
                 padding: '6px 10px',
                 gap: '8px',
               }}
@@ -660,14 +568,11 @@ export const Navbar: React.FC<NavbarProps> = ({
                 className={`btn ${currentTab === 'user-admin' ? 'btn-active' : 'btn-secondary'}`}
                 style={{
                   padding: '6px 11px',
-                  fontSize: '0.77rem',
+                  fontSize: '0.74rem',
                   fontWeight: 800,
-                  background:
-                    currentTab === 'user-admin'
-                      ? 'linear-gradient(135deg, #0284c7 0%, #0369a1 100%)'
-                      : 'rgba(6, 182, 212, 0.12)',
-                  border: '1px solid rgba(6, 182, 212, 0.35)',
-                  color: '#fff',
+                  background: currentTab === 'user-admin' ? '#ef4444' : '#09090b',
+                  border: currentTab === 'user-admin' ? '1px solid #ef4444' : '1px solid rgba(255, 255, 255, 0.16)',
+                  color: currentTab === 'user-admin' ? '#000000' : '#ffffff',
                   display: 'flex',
                   alignItems: 'center',
                   gap: '5px',
@@ -675,7 +580,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 onClick={() => setCurrentTab('user-admin')}
                 title="Panel Administrativo de Usuarios"
               >
-                <Users size={14} color="var(--accent-cyan)" />
+                <Users size={14} color={currentTab === 'user-admin' ? '#000000' : '#ef4444'} />
                 Gestión Usuarios
               </button>
             )}
@@ -687,13 +592,11 @@ export const Navbar: React.FC<NavbarProps> = ({
                 className="btn"
                 style={{
                   padding: '6px 12px',
-                  fontSize: '0.77rem',
+                  fontSize: '0.74rem',
                   fontWeight: 800,
-                  background: isAgentDrawerOpen
-                    ? 'linear-gradient(135deg, #059669 0%, #0284c7 100%)'
-                    : 'rgba(16, 185, 129, 0.14)',
-                  border: '1px solid rgba(16, 185, 129, 0.4)',
-                  color: '#fff',
+                  background: isAgentDrawerOpen ? '#ef4444' : '#09090b',
+                  border: '1px solid #ef4444',
+                  color: isAgentDrawerOpen ? '#000000' : '#ffffff',
                   display: 'flex',
                   alignItems: 'center',
                   gap: '5px',
@@ -701,7 +604,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 }}
                 title="Abrir panel del Agente Inversor IA"
               >
-                <Sparkles size={14} color="#34d399" />
+                <Sparkles size={14} color={isAgentDrawerOpen ? '#000000' : '#ef4444'} />
                 Agente IA
               </button>
             )}
@@ -714,9 +617,9 @@ export const Navbar: React.FC<NavbarProps> = ({
                 display: 'flex',
                 alignItems: 'center',
                 gap: '8px',
-                background: 'var(--bg-surface)',
+                background: '#09090b',
                 padding: '4px 10px',
-                borderRadius: '8px',
+                borderRadius: '0px',
                 border: '1px solid var(--border-subtle)',
                 fontSize: '0.71rem',
               }}
@@ -725,21 +628,21 @@ export const Navbar: React.FC<NavbarProps> = ({
                 style={{
                   width: '7px',
                   height: '7px',
-                  borderRadius: '50%',
-                  background: isMarketOpen ? 'var(--accent-green)' : 'var(--accent-amber)',
-                  boxShadow: isMarketOpen ? '0 0 6px #10b981' : '0 0 6px #f59e0b',
+                  borderRadius: '0px',
+                  background: isMarketOpen ? '#ef4444' : '#8e8e98',
                 }}
               />
               <div>
                 <div
+                  className="font-mono"
                   style={{
                     fontWeight: 700,
-                    color: isMarketOpen ? 'var(--accent-green)' : 'var(--accent-amber)',
+                    color: isMarketOpen ? '#ffffff' : '#8e8e98',
                   }}
                 >
                   {isMarketOpen ? 'Mercado Abierto' : 'Mercado Cerrado'}
                 </div>
-                <div style={{ color: 'var(--text-muted)' }}>
+                <div className="font-mono" style={{ color: 'var(--text-muted)' }}>
                   <Clock size={10} style={{ display: 'inline', marginRight: '3px' }} />
                   {marketTime} EST{' '}
                   {!isTablet && lastUpdatedDate ? `• Cierre: ${lastUpdatedDate}` : ''}
@@ -753,22 +656,21 @@ export const Navbar: React.FC<NavbarProps> = ({
                   display: 'flex',
                   alignItems: 'center',
                   gap: '8px',
-                  background: 'var(--bg-surface)',
+                  background: '#09090b',
                   padding: '4px 10px',
-                  borderRadius: '8px',
+                  borderRadius: '0px',
                   border: '1px solid var(--border-subtle)',
                 }}
               >
                 <div
+                  className="font-mono"
                   style={{
                     width: '28px',
                     height: '28px',
-                    borderRadius: '7px',
-                    background: isAdmin
-                      ? 'linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%)'
-                      : 'linear-gradient(135deg, #10b981 0%, #059669 100%)',
-                    color: '#fff',
-                    fontWeight: 800,
+                    borderRadius: '0px',
+                    background: isAdmin ? '#ef4444' : '#ffffff',
+                    color: '#000000',
+                    fontWeight: 900,
                     fontSize: '0.74rem',
                     display: 'flex',
                     alignItems: 'center',
@@ -792,9 +694,10 @@ export const Navbar: React.FC<NavbarProps> = ({
                     {profile?.full_name?.split(' ')[0] || user.email?.split('@')[0]}
                   </span>
                   <span
+                    className="font-mono"
                     style={{
                       fontSize: '0.6rem',
-                      color: isAdmin ? 'var(--accent-cyan)' : 'var(--accent-green)',
+                      color: '#ef4444',
                       fontWeight: 800,
                     }}
                   >
@@ -802,6 +705,8 @@ export const Navbar: React.FC<NavbarProps> = ({
                   </span>
                 </div>
                 <button
+                  type="button"
+                  aria-label="Cerrar sesión"
                   onClick={() => {
                     signOut();
                     toast.info('Sesión cerrada correctamente');
@@ -812,7 +717,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     color: 'var(--text-muted)',
                     cursor: 'pointer',
                     padding: '4px',
-                    borderRadius: '4px',
+                    borderRadius: '0px',
                     display: 'flex',
                     alignItems: 'center',
                     marginLeft: '2px',
@@ -832,8 +737,8 @@ export const Navbar: React.FC<NavbarProps> = ({
         <div
           className="hide-scrollbar"
           style={{
-            background: 'rgba(15, 23, 42, 0.78)',
-            borderTop: '1px solid rgba(255, 255, 255, 0.05)',
+            background: '#09090b',
+            borderTop: '1px solid rgba(255, 255, 255, 0.1)',
             padding: isMobile ? '4px 12px' : '4px 24px',
             display: 'flex',
             alignItems: 'center',

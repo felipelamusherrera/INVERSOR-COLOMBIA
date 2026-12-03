@@ -46,10 +46,7 @@ function getHorizonChange(stock: StockRecord, horizon: StatusHorizon): number {
 }
 
 /**
- * Vista móvil "Estado del Mercado" inspirada en la pantalla "Flight Status" de Skyward:
- * - Selector segmentado 2 vías (Por Ticker / Por Sector)
- * - Buscador rápido + chips de horizonte temporal (Hoy 1D · Semana 1S · Mes 1M) + CTA
- * - Tarjetas de estado en vivo con badges semánticos y metadatos técnicos clave
+ * Vista móvil "Estado del Mercado" (Estética Cinematic Noir 0px + Carmesí #ef4444).
  */
 export const MobileMarketStatus: React.FC<MobileMarketStatusProps> = ({
   stocks,
@@ -104,7 +101,6 @@ export const MobileMarketStatus: React.FC<MobileMarketStatusProps> = ({
         .slice(0, 15);
     }
 
-    // Sin búsqueda: priorizar alertas activas y mayores movimientos relevantes
     return [...stocks]
       .sort((a, b) => {
         const aAlert = alertTickers.has(a.ticker.toUpperCase()) ? 1 : 0;
@@ -121,49 +117,49 @@ export const MobileMarketStatus: React.FC<MobileMarketStatusProps> = ({
   const getStatusBadge = (stock: StockRecord, change: number) => {
     if (alertTickers.has(stock.ticker.toUpperCase())) {
       return {
-        label: 'Alerta Activa',
-        color: '#fbbf24',
-        bg: 'rgba(245, 158, 11, 0.16)',
-        border: 'rgba(245, 158, 11, 0.35)',
+        label: 'ALERTA ACTIVA',
+        color: '#000000',
+        bg: '#ef4444',
+        border: '#ef4444',
       };
     }
     if ((stock.rsi ?? 50) >= 70) {
       return {
-        label: 'Sobrecompra',
-        color: '#fda4af',
-        bg: 'rgba(244, 63, 94, 0.16)',
-        border: 'rgba(244, 63, 94, 0.35)',
+        label: 'SOBRECOMPRA',
+        color: '#ef4444',
+        bg: 'rgba(239, 68, 68, 0.14)',
+        border: 'rgba(239, 68, 68, 0.45)',
       };
     }
     if ((stock.rsi ?? 50) <= 30) {
       return {
-        label: 'Sobreventa',
-        color: '#34d399',
-        bg: 'rgba(16, 185, 129, 0.16)',
-        border: 'rgba(16, 185, 129, 0.35)',
+        label: 'SOBREVENTA',
+        color: '#ffffff',
+        bg: 'rgba(255, 255, 255, 0.12)',
+        border: 'rgba(255, 255, 255, 0.45)',
       };
     }
     if (change >= 2) {
       return {
-        label: 'Impulso Alcista',
-        color: '#34d399',
-        bg: 'rgba(16, 185, 129, 0.14)',
-        border: 'rgba(16, 185, 129, 0.32)',
+        label: 'IMPULSO',
+        color: '#ffffff',
+        bg: 'rgba(255, 255, 255, 0.10)',
+        border: 'rgba(255, 255, 255, 0.35)',
       };
     }
     if (change <= -2) {
       return {
-        label: 'Retroceso',
-        color: '#fda4af',
-        bg: 'rgba(244, 63, 94, 0.14)',
-        border: 'rgba(244, 63, 94, 0.32)',
+        label: 'RETROCESO',
+        color: '#ef4444',
+        bg: 'rgba(239, 68, 68, 0.12)',
+        border: 'rgba(239, 68, 68, 0.4)',
       };
     }
     return {
-      label: 'En Rango',
-      color: '#38bdf8',
-      bg: 'rgba(6, 182, 212, 0.14)',
-      border: 'rgba(6, 182, 212, 0.32)',
+      label: 'EN RANGO',
+      color: '#a1a1aa',
+      bg: 'rgba(255, 255, 255, 0.04)',
+      border: 'rgba(255, 255, 255, 0.15)',
     };
   };
 
@@ -173,64 +169,72 @@ export const MobileMarketStatus: React.FC<MobileMarketStatusProps> = ({
       style={{
         maxWidth: '720px',
         margin: '0 auto',
-        padding: '14px 14px 24px 14px',
+        padding: '16px 14px 30px 14px',
       }}
     >
-      {/* Cabecera limpia */}
+      {/* Cabecera Editorial */}
       <div
         style={{
           display: 'flex',
-          alignItems: 'center',
+          alignItems: 'flex-end',
           justifyContent: 'space-between',
-          marginBottom: '14px',
+          marginBottom: '16px',
+          paddingBottom: '12px',
+          borderBottom: '1px solid rgba(255, 255, 255, 0.12)',
           gap: '8px',
         }}
       >
         <div>
           <h1
+            className="font-display"
             style={{
-              fontSize: '1.28rem',
+              fontSize: '1.42rem',
               fontWeight: 800,
-              color: '#f8fafc',
-              letterSpacing: '-0.02em',
+              color: '#ffffff',
+              letterSpacing: '-0.03em',
+              textTransform: 'uppercase',
               margin: 0,
             }}
           >
-            Estado del Mercado
+            Estado{' '}
+            <span className="font-editorial" style={{ color: '#ef4444', textTransform: 'none' }}>
+              en vivo
+            </span>
           </h1>
-          <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)', marginTop: '2px' }}>
-            Señales en vivo · Snapshot {snapshotDate || 'Hoy'}
+          <div className="font-mono" style={{ fontSize: '0.68rem', color: '#71717a', marginTop: '3px', letterSpacing: '0.08em' }}>
+            SNAPSHOT {snapshotDate || 'HOY'}
           </div>
         </div>
 
         <span
+          className="font-mono"
           style={{
             display: 'inline-flex',
             alignItems: 'center',
-            gap: '5px',
-            padding: '5px 10px',
-            borderRadius: '999px',
-            background: 'rgba(16, 185, 129, 0.12)',
-            border: '1px solid rgba(16, 185, 129, 0.3)',
-            color: '#34d399',
-            fontSize: '0.72rem',
-            fontWeight: 700,
+            gap: '6px',
+            padding: '4px 9px',
+            background: 'rgba(239, 68, 68, 0.12)',
+            border: '1px solid rgba(239, 68, 68, 0.45)',
+            color: '#ef4444',
+            fontSize: '0.66rem',
+            letterSpacing: '0.1em',
+            fontWeight: 800,
+            textTransform: 'uppercase',
           }}
         >
-          <Radio size={12} className="animate-pulse" />
-          En Vivo
+          <Radio size={11} className="animate-pulse" />
+          LIVE
         </span>
       </div>
 
-      {/* Tarjeta de Consulta (Patrón Skyward Flight Status) */}
+      {/* Panel de Consulta 0px */}
       <div
-        className="glass-panel"
         style={{
           padding: '16px',
-          borderRadius: '18px',
-          marginBottom: '18px',
-          background: 'linear-gradient(160deg, rgba(16, 24, 42, 0.94) 0%, rgba(10, 15, 28, 0.98) 100%)',
-          border: '1px solid rgba(255, 255, 255, 0.1)',
+          marginBottom: '20px',
+          background: '#09090b',
+          border: '1px solid rgba(255, 255, 255, 0.16)',
+          borderTop: '2px solid #ef4444',
         }}
       >
         {/* Pestañas 2 vías */}
@@ -238,11 +242,7 @@ export const MobileMarketStatus: React.FC<MobileMarketStatusProps> = ({
           style={{
             display: 'grid',
             gridTemplateColumns: '1fr 1fr',
-            gap: '6px',
-            background: 'rgba(4, 9, 20, 0.72)',
-            padding: '4px',
-            borderRadius: '12px',
-            border: '1px solid var(--border-subtle)',
+            borderBottom: '1px solid rgba(255, 255, 255, 0.12)',
             marginBottom: '14px',
           }}
         >
@@ -257,40 +257,44 @@ export const MobileMarketStatus: React.FC<MobileMarketStatusProps> = ({
                 key={tab.id}
                 type="button"
                 onClick={() => setMode(tab.id)}
+                className="font-mono"
                 style={{
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
                   gap: '6px',
-                  padding: '9px 10px',
-                  borderRadius: '9px',
+                  padding: '10px 8px',
                   border: 'none',
-                  background: active
-                    ? 'linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(6, 182, 212, 0.22))'
-                    : 'transparent',
-                  color: active ? '#ffffff' : 'var(--text-muted)',
-                  fontWeight: active ? 800 : 600,
-                  fontSize: '0.8rem',
+                  borderBottom: active ? '2px solid #ef4444' : '2px solid transparent',
+                  marginBottom: '-1px',
+                  background: 'transparent',
+                  color: active ? '#ffffff' : '#71717a',
+                  fontWeight: active ? 800 : 500,
+                  fontSize: '0.74rem',
+                  letterSpacing: '0.08em',
+                  textTransform: 'uppercase',
                   cursor: 'pointer',
-                  transition: 'all 0.18s ease',
                 }}
               >
-                <Icon size={14} color={active ? '#34d399' : 'currentColor'} />
+                <Icon size={13} color={active ? '#ef4444' : 'currentColor'} />
                 {tab.label}
               </button>
             );
           })}
         </div>
 
-        {/* Campo de búsqueda o selector de sector */}
+        {/* Input / Selector */}
         {mode === 'ticker' ? (
           <div style={{ marginBottom: '12px' }}>
             <label
+              className="font-mono"
               style={{
                 display: 'block',
-                fontSize: '0.72rem',
+                fontSize: '0.68rem',
+                letterSpacing: '0.1em',
+                textTransform: 'uppercase',
                 fontWeight: 700,
-                color: 'var(--text-secondary)',
+                color: '#a1a1aa',
                 marginBottom: '6px',
               }}
             >
@@ -301,13 +305,12 @@ export const MobileMarketStatus: React.FC<MobileMarketStatusProps> = ({
                 display: 'flex',
                 alignItems: 'center',
                 gap: '8px',
-                background: 'rgba(4, 9, 20, 0.8)',
-                border: '1px solid var(--border-medium)',
-                borderRadius: '12px',
+                background: '#000000',
+                border: '1px solid rgba(255, 255, 255, 0.16)',
                 padding: '10px 12px',
               }}
             >
-              <Search size={16} color="var(--text-muted)" />
+              <Search size={15} color="#71717a" />
               <input
                 type="text"
                 value={query}
@@ -321,8 +324,8 @@ export const MobileMarketStatus: React.FC<MobileMarketStatusProps> = ({
                   background: 'transparent',
                   border: 'none',
                   outline: 'none',
-                  color: '#fff',
-                  fontSize: '0.92rem',
+                  color: '#ffffff',
+                  fontSize: '0.9rem',
                   fontWeight: 600,
                 }}
               />
@@ -331,11 +334,14 @@ export const MobileMarketStatus: React.FC<MobileMarketStatusProps> = ({
         ) : (
           <div style={{ marginBottom: '12px' }}>
             <label
+              className="font-mono"
               style={{
                 display: 'block',
-                fontSize: '0.72rem',
+                fontSize: '0.68rem',
+                letterSpacing: '0.1em',
+                textTransform: 'uppercase',
                 fontWeight: 700,
-                color: 'var(--text-secondary)',
+                color: '#a1a1aa',
                 marginBottom: '6px',
               }}
             >
@@ -347,11 +353,10 @@ export const MobileMarketStatus: React.FC<MobileMarketStatusProps> = ({
               style={{
                 width: '100%',
                 padding: '11px 12px',
-                borderRadius: '12px',
-                background: 'rgba(4, 9, 20, 0.85)',
-                border: '1px solid var(--border-medium)',
-                color: '#fff',
-                fontSize: '0.9rem',
+                background: '#000000',
+                border: '1px solid rgba(255, 255, 255, 0.16)',
+                color: '#ffffff',
+                fontSize: '0.88rem',
                 fontWeight: 600,
                 outline: 'none',
               }}
@@ -366,7 +371,7 @@ export const MobileMarketStatus: React.FC<MobileMarketStatusProps> = ({
           </div>
         )}
 
-        {/* Selector rápido de horizonte (Hoy / Semana / Mes) */}
+        {/* Chips de Horizonte 0px */}
         <div
           style={{
             display: 'grid',
@@ -376,9 +381,9 @@ export const MobileMarketStatus: React.FC<MobileMarketStatusProps> = ({
           }}
         >
           {[
-            { id: '1D' as StatusHorizon, label: 'Hoy (1D)' },
-            { id: '1S' as StatusHorizon, label: 'Semana (1S)' },
-            { id: '1M' as StatusHorizon, label: 'Mes (1M)' },
+            { id: '1D' as StatusHorizon, label: 'HOY (1D)' },
+            { id: '1S' as StatusHorizon, label: 'SEMANA (1S)' },
+            { id: '1M' as StatusHorizon, label: 'MES (1M)' },
           ].map((chip) => {
             const active = horizon === chip.id;
             return (
@@ -386,16 +391,15 @@ export const MobileMarketStatus: React.FC<MobileMarketStatusProps> = ({
                 key={chip.id}
                 type="button"
                 onClick={() => setHorizon(chip.id)}
+                className="font-mono"
                 style={{
                   padding: '8px 6px',
-                  borderRadius: '10px',
-                  border: active
-                    ? '1px solid rgba(56, 189, 248, 0.55)'
-                    : '1px solid var(--border-subtle)',
-                  background: active ? 'rgba(6, 182, 212, 0.16)' : 'rgba(255, 255, 255, 0.03)',
-                  color: active ? '#fff' : 'var(--text-secondary)',
-                  fontSize: '0.75rem',
+                  border: active ? '1px solid #ef4444' : '1px solid rgba(255, 255, 255, 0.12)',
+                  background: active ? 'rgba(239, 68, 68, 0.16)' : '#000000',
+                  color: active ? '#ffffff' : '#71717a',
+                  fontSize: '0.68rem',
                   fontWeight: active ? 800 : 600,
+                  letterSpacing: '0.06em',
                   cursor: 'pointer',
                 }}
               >
@@ -405,7 +409,7 @@ export const MobileMarketStatus: React.FC<MobileMarketStatusProps> = ({
           })}
         </div>
 
-        {/* CTA Principal */}
+        {/* CTA Rojo Carmesí */}
         <button
           type="button"
           onClick={() => setSubmittedQuery(query.trim())}
@@ -413,18 +417,19 @@ export const MobileMarketStatus: React.FC<MobileMarketStatusProps> = ({
           style={{
             width: '100%',
             justifyContent: 'center',
-            padding: '12px 16px',
-            borderRadius: '12px',
-            fontSize: '0.88rem',
+            padding: '13px 16px',
+            fontSize: '0.8rem',
             fontWeight: 800,
+            letterSpacing: '0.1em',
+            textTransform: 'uppercase',
           }}
         >
-          <Activity size={16} />
+          <Activity size={15} />
           Consultar Estado
         </button>
       </div>
 
-      {/* Tarjetas de Estado en Vivo */}
+      {/* Listado de Señales */}
       <div
         style={{
           display: 'flex',
@@ -433,26 +438,27 @@ export const MobileMarketStatus: React.FC<MobileMarketStatusProps> = ({
           marginBottom: '10px',
         }}
       >
-        <span style={{ fontSize: '0.84rem', fontWeight: 800, color: '#f8fafc' }}>
-          Monitoreo en Vivo ({results.length})
+        <span className="font-mono" style={{ fontSize: '0.74rem', fontWeight: 800, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#ffffff' }}>
+          Monitoreo ({results.length})
         </span>
         {alertTickers.size > 0 && (
           <span
+            className="font-mono"
             style={{
               display: 'inline-flex',
               alignItems: 'center',
               gap: '4px',
-              fontSize: '0.72rem',
-              color: '#fbbf24',
+              fontSize: '0.7rem',
+              color: '#ef4444',
               fontWeight: 700,
             }}
           >
-            <Bell size={12} /> {alertTickers.size} alertas
+            <Bell size={12} /> {alertTickers.size} ALERTAS
           </span>
         )}
       </div>
 
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
         {results.map((stock) => {
           const chg = getHorizonChange(stock, horizon);
           const badge = getStatusBadge(stock, chg);
@@ -463,12 +469,11 @@ export const MobileMarketStatus: React.FC<MobileMarketStatusProps> = ({
               key={stock.ticker}
               type="button"
               onClick={() => onSelectStock(stock)}
-              className="glass-panel"
+              className="noir-card"
               style={{
                 width: '100%',
                 textAlign: 'left',
                 padding: '14px',
-                borderRadius: '14px',
                 cursor: 'pointer',
                 display: 'flex',
                 flexDirection: 'column',
@@ -483,20 +488,21 @@ export const MobileMarketStatus: React.FC<MobileMarketStatusProps> = ({
                   gap: '10px',
                 }}
               >
-                <div style={{ minWidth: 0 }}>
+                <div className="noir-card-meta" style={{ minWidth: 0 }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                     <span
                       className="font-mono"
-                      style={{ fontSize: '1.02rem', fontWeight: 900, color: '#fff' }}
+                      style={{ fontSize: '1.02rem', fontWeight: 900, color: '#ffffff' }}
                     >
                       {stock.ticker}
                     </span>
                     <span
+                      className="font-mono"
                       style={{
-                        padding: '2px 8px',
-                        borderRadius: '999px',
-                        fontSize: '0.67rem',
+                        padding: '2px 7px',
+                        fontSize: '0.62rem',
                         fontWeight: 800,
+                        letterSpacing: '0.08em',
                         color: badge.color,
                         background: badge.bg,
                         border: `1px solid ${badge.border}`,
@@ -507,9 +513,9 @@ export const MobileMarketStatus: React.FC<MobileMarketStatusProps> = ({
                   </div>
                   <div
                     style={{
-                      fontSize: '0.76rem',
-                      color: 'var(--text-secondary)',
-                      marginTop: '2px',
+                      fontSize: '0.74rem',
+                      color: '#a1a1aa',
+                      marginTop: '3px',
                       whiteSpace: 'nowrap',
                       overflow: 'hidden',
                       textOverflow: 'ellipsis',
@@ -522,7 +528,7 @@ export const MobileMarketStatus: React.FC<MobileMarketStatusProps> = ({
                 <div style={{ textAlign: 'right', flexShrink: 0 }}>
                   <div
                     className="font-mono"
-                    style={{ fontSize: '1.02rem', fontWeight: 800, color: '#fff' }}
+                    style={{ fontSize: '1.02rem', fontWeight: 800, color: '#ffffff' }}
                   >
                     ${(stock.price ?? 0).toFixed(2)}
                   </div>
@@ -534,7 +540,7 @@ export const MobileMarketStatus: React.FC<MobileMarketStatusProps> = ({
                       gap: '3px',
                       fontSize: '0.76rem',
                       fontWeight: 700,
-                      color: isPositive ? 'var(--accent-green)' : 'var(--accent-red)',
+                      color: isPositive ? '#ffffff' : '#ef4444',
                     }}
                   >
                     {isPositive ? <TrendingUp size={12} /> : <TrendingDown size={12} />}
@@ -544,41 +550,34 @@ export const MobileMarketStatus: React.FC<MobileMarketStatusProps> = ({
                 </div>
               </div>
 
-              {/* Pie técnico estilo Gate / Terminal */}
               <div
+                className="font-mono"
                 style={{
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'space-between',
                   paddingTop: '8px',
-                  borderTop: '1px solid rgba(255, 255, 255, 0.06)',
-                  fontSize: '0.72rem',
-                  color: 'var(--text-muted)',
+                  borderTop: '1px solid rgba(255, 255, 255, 0.08)',
+                  fontSize: '0.68rem',
+                  color: '#71717a',
                 }}
               >
                 <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
                   <span>
-                    RSI 14:{' '}
-                    <strong className="font-mono" style={{ color: '#e2e8f0' }}>
-                      {stock.rsi != null ? stock.rsi.toFixed(1) : '—'}
-                    </strong>
+                    RSI 14: <strong style={{ color: '#ffffff' }}>{stock.rsi != null ? stock.rsi.toFixed(1) : '—'}</strong>
                   </span>
                   <span>
-                    RVol:{' '}
-                    <strong className="font-mono" style={{ color: '#e2e8f0' }}>
-                      {stock.rel_volume != null ? `${stock.rel_volume.toFixed(2)}x` : '—'}
-                    </strong>
+                    RVOL: <strong style={{ color: '#ffffff' }}>{stock.rel_volume != null ? `${stock.rel_volume.toFixed(2)}x` : '—'}</strong>
                   </span>
                   {stock.target_price != null && stock.target_price > 0 && (
                     <span>
-                      Tgt:{' '}
-                      <strong className="font-mono" style={{ color: '#38bdf8' }}>
-                        ${stock.target_price.toFixed(0)}
-                      </strong>
+                      TGT: <strong style={{ color: '#ef4444' }}>${stock.target_price.toFixed(0)}</strong>
                     </span>
                   )}
                 </div>
-                <ChevronRight size={15} color="var(--text-muted)" />
+                <span className="noir-card-action" aria-hidden="true" style={{ width: '26px', height: '26px' }}>
+                  <ChevronRight size={14} />
+                </span>
               </div>
             </button>
           );
@@ -586,15 +585,16 @@ export const MobileMarketStatus: React.FC<MobileMarketStatusProps> = ({
 
         {results.length === 0 && (
           <div
-            className="glass-panel"
             style={{
               padding: '28px 16px',
+              background: '#09090b',
+              border: '1px solid rgba(255, 255, 255, 0.1)',
               textAlign: 'center',
-              color: 'var(--text-secondary)',
+              color: '#a1a1aa',
               fontSize: '0.84rem',
             }}
           >
-            No se encontraron acciones para <strong>{query}</strong>.
+            No se encontraron acciones para <strong style={{ color: '#ffffff' }}>{query}</strong>.
           </div>
         )}
       </div>

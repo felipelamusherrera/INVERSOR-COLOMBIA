@@ -82,65 +82,55 @@ export const MarketOverview: React.FC<MarketOverviewProps> = ({
     return quickSwapFlipped ? [second, first] : [first, second];
   }, [mobileFeaturedList, stocks, quickSwapFlipped]);
 
-  // VISTA MÓVIL CLEAN-ROOM (Inspirada en Home "Where Are You Going?" de Skyward)
+  // VISTA MÓVIL EDITORIAL NOIR (0px · Rojo #ef4444 · Contraste Extremo)
   if (isMobile) {
     const [leftStock, rightStock] = featuredPair;
     return (
-      <div style={{ maxWidth: '720px', margin: '0 auto', padding: '14px 14px 28px 14px' }} className="animate-fade-in">
-        {/* Cabecera limpia */}
-        <div style={{ marginBottom: '14px' }}>
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '6px' }}>
-            <span style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '5px',
-              background: 'var(--accent-green-bg)',
-              color: 'var(--accent-green)',
-              padding: '3px 9px',
-              borderRadius: '999px',
-              fontSize: '0.68rem',
-              fontWeight: 800,
-              border: '1px solid var(--accent-green-border)'
+      <div style={{ maxWidth: '720px', margin: '0 auto', padding: '16px 14px 30px 14px' }} className="animate-fade-in">
+        {/* Cabecera Editorial Noir */}
+        <div style={{ marginBottom: '16px', paddingBottom: '12px', borderBottom: '1px solid rgba(255,255,255,0.1)' }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px' }}>
+            <span className="font-mono" style={{
+              fontSize: '0.66rem',
+              letterSpacing: '0.14em',
+              color: '#ef4444',
+              fontWeight: 700,
+              textTransform: 'uppercase'
             }}>
-              <Sparkles size={11} />
-              PRO QUANT · {stocks.length} ACTIVOS
+              [ QUANT · {stocks.length} ACTIVOS ]
             </span>
-            <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>
-              {snapshotDate || 'Hoy'}
+            <span className="font-mono" style={{ fontSize: '0.68rem', color: '#71717a' }}>
+              {snapshotDate || 'HOY'}
             </span>
           </div>
-          <h1 style={{ fontSize: '1.38rem', fontWeight: 800, color: '#f8fafc', letterSpacing: '-0.025em', lineHeight: 1.2, margin: 0 }}>
-            ¿Qué acción analizamos hoy?
+          <h1 className="font-display noir-hero-title" style={{ fontSize: '1.65rem', fontWeight: 800, color: '#ffffff', letterSpacing: '-0.03em', lineHeight: 1.05, margin: 0 }}>
+            ¿QUÉ ANALIZAMOS{' '}
+            <span className="font-editorial" style={{ color: '#ef4444', fontWeight: 300 }}>hoy?</span>
           </h1>
         </div>
 
-        {/* Tarjeta Principal Elevada (Patrón Skyward Search / Route Card) */}
+        {/* Tarjeta Principal Arquitectónica 0px */}
         <div
-          className="glass-panel"
           style={{
             padding: '16px',
-            borderRadius: '18px',
-            marginBottom: '20px',
-            background: 'linear-gradient(160deg, rgba(16, 26, 46, 0.95) 0%, rgba(10, 15, 28, 0.98) 100%)',
-            border: '1px solid rgba(255, 255, 255, 0.1)',
-            boxShadow: '0 14px 36px rgba(0, 0, 0, 0.48)'
+            borderRadius: '0px',
+            marginBottom: '22px',
+            background: '#09090b',
+            border: '1px solid rgba(255, 255, 255, 0.16)',
+            borderTop: '2px solid #ef4444',
           }}
         >
-          {/* Selector segmentado 3 vías (Valor · Calidad · Momentum) */}
+          {/* Selector segmentado 3 vías */}
           <div style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(3, 1fr)',
-            gap: '4px',
-            background: 'rgba(4, 9, 20, 0.78)',
-            padding: '4px',
-            borderRadius: '12px',
-            border: '1px solid var(--border-subtle)',
+            borderBottom: '1px solid rgba(255, 255, 255, 0.12)',
             marginBottom: '14px'
           }}>
             {[
-              { id: 'value' as const, label: 'Valor (PEG)' },
-              { id: 'quality' as const, label: 'Calidad (ROIC)' },
-              { id: 'momentum' as const, label: 'Momentum' },
+              { id: 'value' as const, label: 'VALOR' },
+              { id: 'quality' as const, label: 'CALIDAD' },
+              { id: 'momentum' as const, label: 'MOMENTUM' },
             ].map((pill) => {
               const active = mobileFocusMode === pill.id;
               return (
@@ -148,16 +138,19 @@ export const MarketOverview: React.FC<MarketOverviewProps> = ({
                   key={pill.id}
                   type="button"
                   onClick={() => setMobileFocusMode(pill.id)}
+                  className="font-mono"
                   style={{
-                    padding: '8px 4px',
-                    borderRadius: '9px',
+                    padding: '9px 4px',
+                    borderRadius: '0px',
                     border: 'none',
-                    background: active ? 'linear-gradient(135deg, rgba(16, 185, 129, 0.24), rgba(6, 182, 212, 0.24))' : 'transparent',
-                    color: active ? '#fff' : 'var(--text-muted)',
-                    fontSize: '0.74rem',
-                    fontWeight: active ? 800 : 600,
+                    borderBottom: active ? '2px solid #ef4444' : '2px solid transparent',
+                    marginBottom: '-1px',
+                    background: 'transparent',
+                    color: active ? '#ffffff' : '#71717a',
+                    fontSize: '0.7rem',
+                    letterSpacing: '0.1em',
+                    fontWeight: active ? 800 : 500,
                     cursor: 'pointer',
-                    transition: 'all 0.16s ease'
                   }}
                 >
                   {pill.label}
@@ -166,14 +159,14 @@ export const MarketOverview: React.FC<MarketOverviewProps> = ({
             })}
           </div>
 
-          {/* Tarjeta de Par Destacado con botón Swap (inspirado en DPS ⇄ CGK) */}
+          {/* Par Destacado con Swap Carmesí */}
           {leftStock && rightStock && (
             <div style={{
               position: 'relative',
               display: 'grid',
               gridTemplateColumns: '1fr 1fr',
               gap: '10px',
-              marginBottom: '12px'
+              marginBottom: '14px'
             }}>
               {[leftStock, rightStock].map((item, idx) => (
                 <button
@@ -181,25 +174,25 @@ export const MarketOverview: React.FC<MarketOverviewProps> = ({
                   type="button"
                   onClick={() => onSelectStock(item)}
                   style={{
-                    background: 'rgba(4, 9, 20, 0.72)',
-                    border: '1px solid var(--border-subtle)',
-                    borderRadius: '13px',
+                    background: '#000000',
+                    border: '1px solid rgba(255, 255, 255, 0.12)',
+                    borderRadius: '0px',
                     padding: '12px',
                     textAlign: 'left',
                     cursor: 'pointer',
                     minWidth: 0
                   }}
                 >
-                  <div style={{ fontSize: '0.64rem', color: 'var(--text-muted)', fontWeight: 700, textTransform: 'uppercase' }}>
-                    {idx === 0 ? 'Líder #1' : 'Líder #2'}
+                  <div className="font-mono" style={{ fontSize: '0.62rem', color: '#ef4444', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase' }}>
+                    {idx === 0 ? '01 / LÍDER' : '02 / LÍDER'}
                   </div>
-                  <div className="font-mono" style={{ fontSize: '1.12rem', fontWeight: 900, color: '#fff', marginTop: '2px' }}>
+                  <div className="font-mono" style={{ fontSize: '1.15rem', fontWeight: 900, color: '#ffffff', marginTop: '3px' }}>
                     {item.ticker}
                   </div>
-                  <div style={{ fontSize: '0.68rem', color: 'var(--text-secondary)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                  <div style={{ fontSize: '0.68rem', color: '#a1a1aa', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                     {item.company}
                   </div>
-                  <div className="font-mono" style={{ fontSize: '0.78rem', fontWeight: 700, marginTop: '4px', color: (item.change_pct ?? 0) >= 0 ? 'var(--accent-green)' : 'var(--accent-red)' }}>
+                  <div className="font-mono" style={{ fontSize: '0.78rem', fontWeight: 700, marginTop: '5px', color: (item.change_pct ?? 0) >= 0 ? '#ffffff' : '#ef4444' }}>
                     ${(item.price ?? 0).toFixed(2)} ({(item.change_pct ?? 0) >= 0 ? '+' : ''}{(item.change_pct ?? 0).toFixed(1)}%)
                   </div>
                 </button>
@@ -217,14 +210,13 @@ export const MarketOverview: React.FC<MarketOverviewProps> = ({
                   width: '32px',
                   height: '32px',
                   borderRadius: '50%',
-                  background: 'linear-gradient(135deg, #10b981, #06b6d4)',
-                  border: '2px solid #091224',
-                  color: '#fff',
+                  background: '#ef4444',
+                  border: '2px solid #09090b',
+                  color: '#000000',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
                   cursor: 'pointer',
-                  boxShadow: '0 4px 12px rgba(6, 182, 212, 0.4)'
                 }}
               >
                 <ArrowLeftRight size={14} />
@@ -232,35 +224,36 @@ export const MarketOverview: React.FC<MarketOverviewProps> = ({
             </div>
           )}
 
-          {/* CTA Primario Completo */}
+          {/* CTA Primario Rojo con Texto Negro */}
           <button
             id="btn-explore-screener"
             type="button"
             className="btn btn-primary"
-            style={{ width: '100%', justifyContent: 'center', padding: '12px 16px', borderRadius: '12px', fontSize: '0.88rem', fontWeight: 800 }}
+            style={{ width: '100%', justifyContent: 'center', padding: '13px 16px', fontSize: '0.82rem', fontWeight: 800, letterSpacing: '0.08em', textTransform: 'uppercase' }}
             onClick={onGoToScreener}
           >
-            <Search size={16} />
+            <Search size={15} />
             Explorar Screener Completo
-            <ChevronRight size={16} />
+            <ChevronRight size={15} />
           </button>
         </div>
 
-        {/* Sección Acciones Destacadas (Patrón Popular Flight Routes) */}
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '10px' }}>
-          <h2 style={{ fontSize: '0.95rem', fontWeight: 800, color: '#f8fafc', margin: 0 }}>
-            Oportunidades Populares
+        {/* Sección Oportunidades Populares */}
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '12px' }}>
+          <h2 className="font-display" style={{ fontSize: '0.96rem', fontWeight: 800, color: '#ffffff', textTransform: 'uppercase', letterSpacing: '0.02em', margin: 0 }}>
+            Oportunidades <span className="font-editorial" style={{ color: '#ef4444', textTransform: 'none' }}>destacadas</span>
           </h2>
           <button
             type="button"
             onClick={onGoToScreener}
-            style={{ background: 'transparent', border: 'none', color: 'var(--accent-cyan)', fontSize: '0.76rem', fontWeight: 700, cursor: 'pointer' }}
+            className="font-mono"
+            style={{ background: 'transparent', border: 'none', color: '#ef4444', fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', cursor: 'pointer' }}
           >
             Ver todas →
           </button>
         </div>
 
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginBottom: '20px' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginBottom: '22px' }}>
           {mobileFeaturedList.map((s) => {
             const grades = calculateFactorGrades(s);
             const metricLabel =
@@ -274,11 +267,10 @@ export const MarketOverview: React.FC<MarketOverviewProps> = ({
                 key={s.ticker}
                 type="button"
                 onClick={() => onSelectStock(s)}
-                className="glass-panel"
+                className="noir-card"
                 style={{
                   width: '100%',
                   padding: '13px 14px',
-                  borderRadius: '14px',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'space-between',
@@ -287,53 +279,57 @@ export const MarketOverview: React.FC<MarketOverviewProps> = ({
                   textAlign: 'left'
                 }}
               >
-                <div style={{ minWidth: 0, flex: 1 }}>
+                <div className="noir-card-meta" style={{ minWidth: 0, flex: 1 }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                    <span className="font-mono" style={{ fontSize: '0.98rem', fontWeight: 900, color: '#fff' }}>
+                    <span className="font-mono" style={{ fontSize: '0.98rem', fontWeight: 900, color: '#ffffff' }}>
                       {s.ticker}
                     </span>
                     <span className={`grade-badge grade-badge-sm grade-${grades.quantRating.startsWith('Fuerte C') || grades.quantRating === 'Compra' ? 'A' : grades.quantRating === 'Mantener' ? 'C' : 'F'}`}>
                       {grades.quantScore}
                     </span>
-                    <span className="font-mono" style={{ fontSize: '0.7rem', color: 'var(--accent-cyan)', fontWeight: 700 }}>
+                    <span className="font-mono" style={{ fontSize: '0.68rem', color: '#a1a1aa', fontWeight: 700 }}>
                       {metricLabel}
                     </span>
                   </div>
-                  <div style={{ fontSize: '0.74rem', color: 'var(--text-secondary)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', marginTop: '2px' }}>
+                  <div style={{ fontSize: '0.74rem', color: '#71717a', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', marginTop: '3px' }}>
                     {s.company}
                   </div>
                 </div>
 
-                <div style={{ textAlign: 'right', flexShrink: 0 }}>
-                  <div className="font-mono" style={{ fontSize: '0.95rem', fontWeight: 800, color: '#fff' }}>
-                    ${(s.price ?? 0).toFixed(2)}
+                <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexShrink: 0 }}>
+                  <div style={{ textAlign: 'right' }}>
+                    <div className="font-mono" style={{ fontSize: '0.94rem', fontWeight: 800, color: '#ffffff' }}>
+                      ${(s.price ?? 0).toFixed(2)}
+                    </div>
+                    <div className="font-mono" style={{ fontSize: '0.74rem', fontWeight: 700, color: (s.change_pct ?? 0) >= 0 ? '#ffffff' : '#ef4444' }}>
+                      {(s.change_pct ?? 0) >= 0 ? '+' : ''}{(s.change_pct ?? 0).toFixed(2)}%
+                    </div>
                   </div>
-                  <div className="font-mono" style={{ fontSize: '0.74rem', fontWeight: 700, color: (s.change_pct ?? 0) >= 0 ? 'var(--accent-green)' : 'var(--accent-red)' }}>
-                    {(s.change_pct ?? 0) >= 0 ? '+' : ''}{(s.change_pct ?? 0).toFixed(2)}%
-                  </div>
+                  <span className="noir-card-action" aria-hidden="true">
+                    <ChevronRight size={16} />
+                  </span>
                 </div>
               </button>
             );
           })}
         </div>
 
-        {/* Sectores Compactos en Móvil */}
-        <h2 style={{ fontSize: '0.95rem', fontWeight: 800, color: '#f8fafc', marginBottom: '10px' }}>
+        {/* Pulso por Sector (Noir Stats Grid 0px) */}
+        <h2 className="font-display" style={{ fontSize: '0.92rem', fontWeight: 800, color: '#ffffff', textTransform: 'uppercase', marginBottom: '10px' }}>
           Pulso por Sector
         </h2>
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
           {sectors.slice(0, 6).map((sec) => (
             <div
               key={sec.name}
-              className="glass-panel"
-              style={{ padding: '10px 12px', borderRadius: '12px' }}
+              style={{ padding: '11px 12px', background: '#09090b', border: '1px solid rgba(255,255,255,0.1)' }}
             >
-              <div style={{ fontSize: '0.74rem', fontWeight: 700, color: '#fff', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+              <div style={{ fontSize: '0.72rem', fontWeight: 700, color: '#ffffff', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                 {sec.name}
               </div>
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: '4px' }}>
-                <span style={{ fontSize: '0.68rem', color: 'var(--text-muted)' }}>{sec.count} acc.</span>
-                <span className="font-mono" style={{ fontSize: '0.76rem', fontWeight: 800, color: sec.avgChange >= 0 ? 'var(--accent-green)' : 'var(--accent-red)' }}>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: '5px' }}>
+                <span className="font-mono" style={{ fontSize: '0.64rem', color: '#ef4444', textTransform: 'uppercase' }}>{sec.count} acc.</span>
+                <span className="font-mono" style={{ fontSize: '0.76rem', fontWeight: 800, color: sec.avgChange >= 0 ? '#ffffff' : '#ef4444' }}>
                   {sec.avgChange >= 0 ? '+' : ''}{sec.avgChange.toFixed(2)}%
                 </span>
               </div>
@@ -345,74 +341,86 @@ export const MarketOverview: React.FC<MarketOverviewProps> = ({
   }
 
   return (
-    <div style={{ maxWidth: '1440px', margin: '0 auto', padding: 'var(--page-py, 24px) var(--page-px, 20px)' }} className="animate-fade-in">
-      {/* Banner Principal de Bienvenida */}
+    <div style={{ maxWidth: '1440px', margin: '0 auto', padding: 'var(--page-py, 28px) var(--page-px, 24px)' }} className="animate-fade-in">
+      {/* Banner Editorial Cinematic Noir con Scroll-Driven Depth */}
       <div style={{
-        background: 'linear-gradient(135deg, rgba(18, 24, 38, 0.85), rgba(13, 18, 29, 0.95))',
-        border: '1px solid var(--border-medium)',
-        borderRadius: '16px',
-        padding: 'clamp(16px, 3vw, 28px) clamp(16px, 3vw, 32px)',
-        marginBottom: 'clamp(16px, 2.5vw, 28px)',
+        background: '#09090b',
+        border: '1px solid rgba(255, 255, 255, 0.16)',
+        borderTop: '2px solid #ef4444',
+        borderRadius: '0px',
+        padding: 'clamp(24px, 4vw, 44px) clamp(20px, 4vw, 44px)',
+        marginBottom: 'clamp(22px, 3vw, 36px)',
         display: 'flex',
-        alignItems: 'center',
+        alignItems: 'flex-end',
         justifyContent: 'space-between',
         flexWrap: 'wrap',
-        gap: '16px',
+        gap: '24px',
         position: 'relative',
         overflow: 'hidden',
-        boxShadow: 'var(--shadow-lg)'
       }}>
-        <div style={{
-          position: 'absolute',
-          top: '-50px',
-          right: '-50px',
-          width: '220px',
-          height: '220px',
-          background: 'radial-gradient(circle, rgba(16, 185, 129, 0.15) 0%, transparent 70%)',
-          pointerEvents: 'none'
-        }} />
+        {/* Fondo radial carmesí con escala ligada al scroll (1.0 -> 1.27) */}
+        <div
+          aria-hidden="true"
+          className="noir-hero-bg"
+          style={{
+            position: 'absolute',
+            inset: 0,
+            background: 'radial-gradient(ellipse at 82% 20%, rgba(139, 69, 69, 0.34) 0%, rgba(20, 20, 20, 0.72) 55%, rgba(0, 0, 0, 0.96) 100%)',
+            pointerEvents: 'none'
+          }}
+        />
 
-        <div style={{ flex: '1 1 280px', minWidth: 0 }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px', flexWrap: 'wrap' }}>
-            <span style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '6px',
-              background: 'var(--accent-green-bg)',
-              color: 'var(--accent-green)',
-              padding: '4px 10px',
-              borderRadius: '20px',
+        <div style={{ position: 'relative', zIndex: 1, flex: '1 1 360px', minWidth: 0 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '12px', flexWrap: 'wrap' }}>
+            <span className="font-mono" style={{
+              color: '#ef4444',
               fontSize: '0.72rem',
               fontWeight: 700,
-              border: '1px solid var(--accent-green-border)'
+              letterSpacing: '0.16em',
+              textTransform: 'uppercase'
             }}>
-              <Sparkles size={13} />
-              UNIVERSO BURSÁTIL ACTIVO
+              [ UNIVERSO BURSÁTIL ACTIVO ]
             </span>
-            <span style={{ color: 'var(--text-muted)', fontSize: '0.78rem' }}>
-              Snapshot: <strong style={{ color: '#fff' }}>{snapshotDate || 'Hoy'}</strong>
+            <span className="font-mono" style={{ color: '#71717a', fontSize: '0.74rem' }}>
+              SNAPSHOT: <strong style={{ color: '#ffffff' }}>{snapshotDate || 'HOY'}</strong>
             </span>
           </div>
 
-          <h1 style={{ fontSize: 'clamp(1.28rem, 3vw, 1.85rem)', fontWeight: 800, color: '#fff', letterSpacing: '-0.02em', marginBottom: '8px', lineHeight: 1.2 }}>
-            Monitor Cuantitativo & Factor Grades
+          <h1
+            className="font-display noir-hero-title"
+            style={{
+              fontSize: 'clamp(2.1rem, 4.4vw, 3.8rem)',
+              fontWeight: 800,
+              color: '#ffffff',
+              letterSpacing: '-0.03em',
+              marginBottom: '12px',
+              lineHeight: 0.96
+            }}
+          >
+            MONITOR{' '}
+            <span className="font-editorial" style={{ color: '#ef4444', fontWeight: 300, fontSize: '1.08em' }}>
+              cuantitativo
+            </span>
+            <br />
+            &amp; FACTOR GRADES
           </h1>
-          <p style={{ color: 'var(--text-secondary)', fontSize: 'clamp(0.8rem, 1.4vw, 0.92rem)', maxWidth: '680px' }}>
-            Análisis algorítmico de <strong>{stocks.length} acciones seleccionadas</strong> en Wall Street con fundamentos sólidos, 
-            calificaciones de valor y rentabilidad estilo Seeking Alpha y seguimiento continuo de 30 días.
+          <p style={{ color: '#a1a1aa', fontSize: 'clamp(0.9rem, 1.3vw, 1.05rem)', fontWeight: 300, maxWidth: '640px', margin: 0 }}>
+            Lectura algorítmica de <strong style={{ color: '#ffffff', fontWeight: 600 }}>{stocks.length} emisoras seleccionadas</strong> en Wall Street con valoración auditada, calidad de capital y seguimiento móvil de 30 días.
           </p>
         </div>
 
-        <button 
-          id="btn-explore-screener"
-          className="btn btn-primary"
-          style={{ padding: '11px 20px', fontSize: '0.88rem', flex: '0 1 auto' }}
-          onClick={onGoToScreener}
-        >
-          <Layers size={17} />
-          Explorar Screener Completo
-          <ChevronRight size={16} />
-        </button>
+        <div style={{ position: 'relative', zIndex: 1, display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '14px' }}>
+          <button 
+            id="btn-explore-screener"
+            className="btn btn-primary"
+            style={{ padding: '14px 26px', fontSize: '0.84rem', fontWeight: 800, letterSpacing: '0.08em', textTransform: 'uppercase' }}
+            onClick={onGoToScreener}
+          >
+            <Layers size={16} />
+            Explorar Screener Completo
+            <ChevronRight size={16} />
+          </button>
+        </div>
       </div>
 
       {/* Grid de 4 Pilares de Oportunidad */}
@@ -427,60 +435,64 @@ export const MarketOverview: React.FC<MarketOverviewProps> = ({
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
               <div style={{
-                background: 'rgba(16, 185, 129, 0.15)',
-                color: 'var(--accent-green)',
+                background: 'rgba(239, 68, 68, 0.12)',
+                border: '1px solid rgba(239, 68, 68, 0.45)',
+                color: '#ef4444',
                 padding: '8px',
-                borderRadius: '8px'
+                borderRadius: '0px'
               }}>
-                <DollarSign size={20} />
+                <DollarSign size={18} />
               </div>
               <div>
-                <h3 style={{ fontSize: '1rem', fontWeight: 700, color: '#fff' }}>Top Valor (Menor PEG)</h3>
-                <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Crecimiento a precio de ganga</span>
+                <h3 className="font-display" style={{ fontSize: '0.96rem', fontWeight: 800, color: '#fff', textTransform: 'uppercase' }}>Top Valor (Menor PEG)</h3>
+                <span style={{ fontSize: '0.74rem', color: 'var(--text-muted)' }}>Crecimiento a precio de ganga</span>
               </div>
             </div>
-            <span className="font-mono" style={{ fontSize: '0.75rem', color: 'var(--accent-green)', fontWeight: 700 }}>PEG &lt; 0.50</span>
+            <span className="font-mono" style={{ fontSize: '0.74rem', color: '#ef4444', fontWeight: 700 }}>PEG &lt; 0.50</span>
           </div>
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
             {topValue.map(s => {
               const analysis = calculateFactorGrades(s);
               return (
-                <div 
+                <button
+                  type="button"
                   key={s.ticker}
+                  className="noir-card"
                   style={{
+                    width: '100%',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'space-between',
                     padding: '10px 12px',
-                    borderRadius: '8px',
-                    background: 'rgba(255,255,255,0.02)',
-                    border: '1px solid var(--border-subtle)',
                     cursor: 'pointer',
-                    transition: 'all var(--transition-fast)'
+                    textAlign: 'left',
                   }}
-                  onMouseEnter={(e) => e.currentTarget.style.background = 'rgba(255,255,255,0.05)'}
-                  onMouseLeave={(e) => e.currentTarget.style.background = 'rgba(255,255,255,0.02)'}
                   onClick={() => onSelectStock(s)}
                 >
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                  <div className="noir-card-meta" style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                     <div className={`grade-badge grade-badge-sm grade-${analysis.grades.valuation.grade.charAt(0)}`}>
                       {analysis.grades.valuation.grade}
                     </div>
                     <div>
                       <div className="font-mono" style={{ fontWeight: 700, color: '#fff' }}>{s.ticker}</div>
-                      <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>{s.company.slice(0, 18)}</div>
+                      <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)' }}>{s.company.slice(0, 18)}</div>
                     </div>
                   </div>
-                  <div style={{ textAlign: 'right' }}>
-                    <div className="font-mono" style={{ fontWeight: 700, color: 'var(--accent-green)' }}>
-                      PEG {s.peg?.toFixed(2)}
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                    <div style={{ textAlign: 'right' }}>
+                      <div className="font-mono" style={{ fontWeight: 700, color: '#ef4444' }}>
+                        PEG {s.peg?.toFixed(2)}
+                      </div>
+                      <div className="font-mono" style={{ fontSize: '0.74rem', color: 'var(--text-secondary)' }}>
+                        P/E {s.pe?.toFixed(1)} · ${s.price?.toFixed(2)}
+                      </div>
                     </div>
-                    <div className="font-mono" style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>
-                      P/E {s.pe?.toFixed(1)} · ${s.price?.toFixed(2)}
-                    </div>
+                    <span className="noir-card-action" aria-hidden="true" style={{ width: '28px', height: '28px' }}>
+                      <ChevronRight size={14} />
+                    </span>
                   </div>
-                </div>
+                </button>
               );
             })}
           </div>
@@ -491,40 +503,42 @@ export const MarketOverview: React.FC<MarketOverviewProps> = ({
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
               <div style={{
-                background: 'rgba(6, 182, 212, 0.15)',
-                color: 'var(--accent-cyan)',
+                background: 'rgba(239, 68, 68, 0.12)',
+                border: '1px solid rgba(239, 68, 68, 0.45)',
+                color: '#ef4444',
                 padding: '8px',
-                borderRadius: '8px'
+                borderRadius: '0px'
               }}>
-                <ShieldCheck size={20} />
+                <ShieldCheck size={18} />
               </div>
               <div>
                 <h3 style={{ fontSize: '1rem', fontWeight: 700, color: '#fff' }}>Líderes de ROIC</h3>
                 <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Retorno sobre capital invertido</span>
               </div>
             </div>
-            <span className="font-mono" style={{ fontSize: '0.75rem', color: 'var(--accent-cyan)', fontWeight: 700 }}>ROIC &gt; 25%</span>
+            <span className="font-mono" style={{ fontSize: '0.72rem', color: '#ef4444', fontWeight: 700, letterSpacing: '0.06em' }}>ROIC &gt; 25%</span>
           </div>
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
             {topRoic.map(s => {
               const analysis = calculateFactorGrades(s);
               return (
-                <div 
+                <button
+                  type="button"
                   key={s.ticker}
+                  className="noir-card"
                   style={{
+                    width: '100%',
+                    textAlign: 'left',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'space-between',
-                    padding: '10px 12px',
-                    borderRadius: '8px',
-                    background: 'rgba(255,255,255,0.02)',
+                    padding: '11px 14px',
+                    borderRadius: '0px',
+                    background: '#000000',
                     border: '1px solid var(--border-subtle)',
                     cursor: 'pointer',
-                    transition: 'all var(--transition-fast)'
                   }}
-                  onMouseEnter={(e) => e.currentTarget.style.background = 'rgba(255,255,255,0.05)'}
-                  onMouseLeave={(e) => e.currentTarget.style.background = 'rgba(255,255,255,0.02)'}
                   onClick={() => onSelectStock(s)}
                 >
                   <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
@@ -532,19 +546,19 @@ export const MarketOverview: React.FC<MarketOverviewProps> = ({
                       {analysis.grades.profitability.grade}
                     </div>
                     <div>
-                      <div className="font-mono" style={{ fontWeight: 700, color: '#fff' }}>{s.ticker}</div>
+                      <div className="font-mono" style={{ fontWeight: 700, color: '#ffffff' }}>{s.ticker}</div>
                       <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>{s.company.slice(0, 18)}</div>
                     </div>
                   </div>
                   <div style={{ textAlign: 'right' }}>
-                    <div className="font-mono" style={{ fontWeight: 700, color: 'var(--accent-cyan)' }}>
+                    <div className="font-mono" style={{ fontWeight: 700, color: '#ffffff' }}>
                       ROIC {s.roic?.toFixed(1)}%
                     </div>
                     <div className="font-mono" style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>
                       Margen {s.profit_m?.toFixed(1)}%
                     </div>
                   </div>
-                </div>
+                </button>
               );
             })}
           </div>
@@ -555,40 +569,42 @@ export const MarketOverview: React.FC<MarketOverviewProps> = ({
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
               <div style={{
-                background: 'rgba(245, 158, 11, 0.15)',
-                color: 'var(--accent-amber)',
+                background: 'rgba(239, 68, 68, 0.12)',
+                border: '1px solid rgba(239, 68, 68, 0.45)',
+                color: '#ef4444',
                 padding: '8px',
-                borderRadius: '8px'
+                borderRadius: '0px'
               }}>
                 <Zap size={20} />
               </div>
               <div>
-                <h3 style={{ fontSize: '1rem', fontWeight: 700, color: '#fff' }}>Zona de Rebote RSI</h3>
+                <h3 style={{ fontSize: '1rem', fontWeight: 700, color: '#ffffff' }}>Zona de Rebote RSI</h3>
                 <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>RSI 40-55 con soporte SMA200</span>
               </div>
             </div>
-            <span className="font-mono" style={{ fontSize: '0.75rem', color: 'var(--accent-amber)', fontWeight: 700 }}>Setup Técnico</span>
+            <span className="font-mono" style={{ fontSize: '0.72rem', color: '#ef4444', fontWeight: 700, letterSpacing: '0.06em' }}>SETUP TÉCNICO</span>
           </div>
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
             {technicalPicks.map(s => {
               const analysis = calculateFactorGrades(s);
               return (
-                <div 
+                <button
+                  type="button"
                   key={s.ticker}
+                  className="noir-card"
                   style={{
+                    width: '100%',
+                    textAlign: 'left',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'space-between',
-                    padding: '10px 12px',
-                    borderRadius: '8px',
-                    background: 'rgba(255,255,255,0.02)',
+                    padding: '11px 14px',
+                    borderRadius: '0px',
+                    background: '#000000',
                     border: '1px solid var(--border-subtle)',
                     cursor: 'pointer',
-                    transition: 'all var(--transition-fast)'
                   }}
-                  onMouseEnter={(e) => e.currentTarget.style.background = 'rgba(255,255,255,0.05)'}
-                  onMouseLeave={(e) => e.currentTarget.style.background = 'rgba(255,255,255,0.02)'}
                   onClick={() => onSelectStock(s)}
                 >
                   <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
@@ -596,19 +612,19 @@ export const MarketOverview: React.FC<MarketOverviewProps> = ({
                       {analysis.grades.momentum.grade}
                     </div>
                     <div>
-                      <div className="font-mono" style={{ fontWeight: 700, color: '#fff' }}>{s.ticker}</div>
+                      <div className="font-mono" style={{ fontWeight: 700, color: '#ffffff' }}>{s.ticker}</div>
                       <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>{s.company.slice(0, 18)}</div>
                     </div>
                   </div>
                   <div style={{ textAlign: 'right' }}>
-                    <div className="font-mono" style={{ fontWeight: 700, color: 'var(--accent-amber)' }}>
+                    <div className="font-mono" style={{ fontWeight: 700, color: '#ffffff' }}>
                       RSI {s.rsi?.toFixed(1)}
                     </div>
                     <div className="font-mono" style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>
                       SMA200 +{s.sma200?.toFixed(1)}%
                     </div>
                   </div>
-                </div>
+                </button>
               );
             })}
           </div>
@@ -619,40 +635,42 @@ export const MarketOverview: React.FC<MarketOverviewProps> = ({
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
               <div style={{
-                background: 'rgba(99, 102, 241, 0.15)',
-                color: 'var(--accent-indigo)',
+                background: 'rgba(239, 68, 68, 0.12)',
+                border: '1px solid rgba(239, 68, 68, 0.45)',
+                color: '#ef4444',
                 padding: '8px',
-                borderRadius: '8px'
+                borderRadius: '0px'
               }}>
                 <TrendingUp size={20} />
               </div>
               <div>
-                <h3 style={{ fontSize: '1rem', fontWeight: 700, color: '#fff' }}>Crecimiento BPA (QoQ)</h3>
+                <h3 style={{ fontSize: '1rem', fontWeight: 700, color: '#ffffff' }}>Crecimiento BPA (QoQ)</h3>
                 <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Sorpresa de utilidades trimestral</span>
               </div>
             </div>
-            <span className="font-mono" style={{ fontSize: '0.75rem', color: 'var(--accent-indigo)', fontWeight: 700 }}>EPS &gt; 25%</span>
+            <span className="font-mono" style={{ fontSize: '0.72rem', color: '#ef4444', fontWeight: 700, letterSpacing: '0.06em' }}>EPS &gt; 25%</span>
           </div>
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
             {topGrowth.map(s => {
               const analysis = calculateFactorGrades(s);
               return (
-                <div 
+                <button
+                  type="button"
                   key={s.ticker}
+                  className="noir-card"
                   style={{
+                    width: '100%',
+                    textAlign: 'left',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'space-between',
-                    padding: '10px 12px',
-                    borderRadius: '8px',
-                    background: 'rgba(255,255,255,0.02)',
+                    padding: '11px 14px',
+                    borderRadius: '0px',
+                    background: '#000000',
                     border: '1px solid var(--border-subtle)',
                     cursor: 'pointer',
-                    transition: 'all var(--transition-fast)'
                   }}
-                  onMouseEnter={(e) => e.currentTarget.style.background = 'rgba(255,255,255,0.05)'}
-                  onMouseLeave={(e) => e.currentTarget.style.background = 'rgba(255,255,255,0.02)'}
                   onClick={() => onSelectStock(s)}
                 >
                   <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
@@ -660,19 +678,19 @@ export const MarketOverview: React.FC<MarketOverviewProps> = ({
                       {analysis.grades.growth.grade}
                     </div>
                     <div>
-                      <div className="font-mono" style={{ fontWeight: 700, color: '#fff' }}>{s.ticker}</div>
+                      <div className="font-mono" style={{ fontWeight: 700, color: '#ffffff' }}>{s.ticker}</div>
                       <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>{s.company.slice(0, 18)}</div>
                     </div>
                   </div>
                   <div style={{ textAlign: 'right' }}>
-                    <div className="font-mono" style={{ fontWeight: 700, color: 'var(--accent-indigo)' }}>
+                    <div className="font-mono" style={{ fontWeight: 700, color: '#ffffff' }}>
                       +{s.eps_qq?.toFixed(0)}%
                     </div>
                     <div className="font-mono" style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>
                       Ventas YoY +{s.sales_yoy_ttm?.toFixed(1)}%
                     </div>
                   </div>
-                </div>
+                </button>
               );
             })}
           </div>

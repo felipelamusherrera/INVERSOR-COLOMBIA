@@ -23,6 +23,7 @@ import { MobileBottomNav } from './components/MobileBottomNav';
 import { MobileSplashScreen } from './components/MobileSplashScreen';
 import { MobileMarketStatus } from './components/MobileMarketStatus';
 import { MobileProfileView } from './components/MobileProfileView';
+import { BrandLogo } from './components/BrandLogo';
 import { ViewportProvider, useViewport } from './context/ViewportContext';
 
 export type MainTabType = 
@@ -315,26 +316,15 @@ function AppContent() {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        background: '#030712',
-        color: '#fff',
+        background: '#000000',
+        color: '#ffffff',
         flexDirection: 'column',
-        gap: '16px'
+        gap: '18px'
       }}>
-        <div style={{
-          width: '52px',
-          height: '52px',
-          borderRadius: '14px',
-          background: 'linear-gradient(135deg, #06b6d4 0%, #10b981 100%)',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          boxShadow: '0 0 30px rgba(6, 182, 212, 0.45)'
-        }}>
-          <ShieldCheck size={30} color="#fff" />
-        </div>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.92rem', color: 'var(--text-secondary)' }}>
-          <RefreshCw size={16} className="animate-spin" color="var(--accent-cyan)" />
-          Cargando Inversor Colombia...
+        <BrandLogo size="lg" animated />
+        <div className="font-mono" style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.76rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: '#8e8e98' }}>
+          <RefreshCw size={14} className="animate-spin" color="#ef4444" />
+          Iniciando Terminal Cuantitativo...
         </div>
       </div>
     );
@@ -368,44 +358,43 @@ function AppContent() {
         alignItems: 'center',
         justifyContent: 'center',
         minHeight: '100vh',
-        background: 'radial-gradient(ellipse at top, #0f172a 0%, #030712 100%)',
+        background: '#000000',
         padding: '24px'
       }}>
         <Toaster position="top-right" richColors theme="dark" />
         <div style={{
           maxWidth: '500px',
           width: '100%',
-          background: 'rgba(15, 23, 42, 0.85)',
-          backdropFilter: 'blur(20px)',
-          border: '1px solid rgba(239, 68, 68, 0.3)',
-          borderRadius: '24px',
+          background: '#09090b',
+          border: '1px solid rgba(239, 68, 68, 0.45)',
+          borderTop: '2px solid #ef4444',
+          borderRadius: '0px',
           padding: '40px 32px',
           textAlign: 'center',
-          boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.7)'
         }}>
           <div style={{
-            width: '64px',
-            height: '64px',
-            borderRadius: '16px',
-            background: 'rgba(239, 68, 68, 0.15)',
-            border: '1px solid rgba(239, 68, 68, 0.3)',
+            width: '56px',
+            height: '56px',
+            borderRadius: '0px',
+            background: 'rgba(239, 68, 68, 0.14)',
+            border: '1px solid #ef4444',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
             margin: '0 auto 20px auto'
           }}>
-            <ShieldAlert size={34} color="#ef4444" />
+            <ShieldAlert size={30} color="#ef4444" />
           </div>
-          <h2 style={{ fontSize: '1.4rem', fontWeight: 700, color: '#fff', marginBottom: '8px' }}>
+          <h2 className="font-display" style={{ fontSize: '1.4rem', fontWeight: 800, color: '#fff', marginBottom: '8px', textTransform: 'uppercase' }}>
             Cuenta Suspendida
           </h2>
           <p style={{ fontSize: '0.92rem', color: 'var(--text-secondary)', lineHeight: '1.6', marginBottom: '24px' }}>
             Tu cuenta ha sido suspendida administrativamente. Si consideras que se trata de un error o deseas reactivar tu acceso, por favor contacta al equipo de soporte de Inversor Colombia.
           </p>
           <div style={{
-            background: 'rgba(239, 68, 68, 0.08)',
-            border: '1px solid rgba(239, 68, 68, 0.2)',
-            borderRadius: '12px',
+            background: '#000000',
+            border: '1px solid rgba(239, 68, 68, 0.3)',
+            borderRadius: '0px',
             padding: '12px',
             fontSize: '0.85rem',
             color: '#fca5a5',
@@ -415,15 +404,13 @@ function AppContent() {
           </div>
           <button
             onClick={() => signOut()}
+            className="btn btn-primary"
             style={{
               padding: '12px 24px',
-              borderRadius: '12px',
-              border: 'none',
-              background: 'rgba(255, 255, 255, 0.1)',
-              color: '#fff',
-              fontSize: '0.9rem',
-              fontWeight: 600,
-              cursor: 'pointer'
+              fontSize: '0.84rem',
+              fontWeight: 800,
+              textTransform: 'uppercase',
+              letterSpacing: '0.08em',
             }}
           >
             Cerrar Sesión
@@ -654,24 +641,49 @@ function AppContent() {
         activeStockTicker={activeStockTicker}
       />
 
-      {/* Footer Institucional */}
-      <footer className="footer">
-        <div style={{ maxWidth: '1600px', margin: '0 auto', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', justifyContent: 'center', textAlign: 'left' }}>
-            <div style={{ width: '8px', height: '8px', borderRadius: '50%', background: 'var(--state-success)', flexShrink: 0 }} />
-            <span style={{ fontWeight: 600, color: '#fff' }}>Inversor Colombia</span>
-            <span>— Modelo Cuantitativo Factorial & Comité de 4 Agentes de Inversión</span>
+      {/* Footer Institucional Noir (Deep Charcoal + Ghost Brand Mark) */}
+      <footer
+        className="footer"
+        style={{
+          background: '#09090b',
+          borderTop: '1px solid rgba(255, 255, 255, 0.12)',
+          position: 'relative',
+          overflow: 'hidden',
+        }}
+      >
+        <div
+          style={{
+            maxWidth: '1600px',
+            margin: '0 auto',
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            flexWrap: 'wrap',
+            gap: '16px',
+            position: 'relative',
+            zIndex: 1,
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap', textAlign: 'left' }}>
+            <div style={{ width: '6px', height: '6px', background: '#ef4444', flexShrink: 0 }} />
+            <span className="font-display" style={{ fontWeight: 800, color: '#ffffff', letterSpacing: '-0.02em', textTransform: 'uppercase' }}>
+              Inversor Colombia
+            </span>
+            <span style={{ color: '#71717a', fontSize: '0.78rem' }}>
+              — Terminal Cuantitativo Factorial &amp; Comité de Análisis
+            </span>
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '12px', fontSize: '0.75rem', flexWrap: 'wrap' }}>
-            <span style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-              <Database size={13} color="var(--brand-primary)" />
-              Supabase PostgreSQL (103 métricas Finviz)
+          <div style={{ display: 'flex', alignItems: 'center', gap: '16px', fontSize: '0.72rem', flexWrap: 'wrap', color: '#a1a1aa' }}>
+            <span className="font-mono" style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+              <Database size={13} color="#ef4444" />
+              SUPABASE · 103 MÉTRICAS
             </span>
-            <span style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-              <ShieldCheck size={13} color="var(--state-success)" />
-              Control de Acceso & Perfiles RLS
+            <span className="font-mono" style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+              <ShieldCheck size={13} color="#ffffff" />
+              ACCESO RLS
             </span>
+            <BrandLogo size="sm" variant="ghost" />
           </div>
         </div>
       </footer>
