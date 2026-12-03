@@ -1,87 +1,90 @@
 /* ============================================================
-   INVERSOR COLOMBIA — CINEMATIC NOIR + MIDNIGHT EDITORIAL
-   Sistema arquitectónico 0px · Contraste extremo · Modern Web
+   INVERSOR COLOMBIA — METALLIC GRAPHITE & EMERALD EDITORIAL
+   Sistema arquitectónico 0px · Gris Titanio + Verde Metalizado
    ============================================================ */
 
 :root {
   color-scheme: dark;
 
-  /* Tipografías Editorial Noir */
+  /* Tipografías Editorial */
   --font-display: 'Syne', 'Plus Jakarta Sans', sans-serif;
   --font-editorial: 'Cormorant Garamond', Georgia, serif;
   --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
 
-  /* Paleta Base Noir */
-  --bg-primary: #000000;
-  --bg-secondary: #09090b;
-  --bg-surface: #0e0e11;
-  --bg-surface-hover: #16161b;
-  --bg-card: #09090b;
-  --bg-card-hover: #121216;
-  --bg-glass: rgba(9, 9, 11, 0.92);
+  /* Paleta Base Gris Grafito / Titanio Metalizado */
+  --bg-primary: #0f1215;
+  --bg-secondary: #15191d;
+  --bg-surface: #1b2126;
+  --bg-surface-hover: #232b31;
+  --bg-card: #151a1e;
+  --bg-card-hover: #1d242a;
+  --bg-glass: rgba(21, 25, 29, 0.92);
 
-  /* Bordes Arquitectónicos */
-  --border-subtle: rgba(255, 255, 255, 0.10);
-  --border-medium: rgba(255, 255, 255, 0.20);
-  --border-glow: rgba(239, 68, 68, 0.55);
+  /* Bordes Metálicos Arquitectónicos */
+  --border-subtle: rgba(190, 206, 214, 0.13);
+  --border-medium: rgba(190, 206, 214, 0.25);
+  --border-glow: rgba(52, 184, 137, 0.55);
 
-  /* Tipografía y Textos (WCAG AA >= 5.8:1 en superficies #09090b) */
-  --text-primary: #ffffff;
-  --text-secondary: #a1a1aa;
-  --text-muted: #8e8e98;
-  --text-dim: #71717a;
+  /* Tipografía y Textos (WCAG AA >= 6:1 en superficies grafito) */
+  --text-primary: #f1f5f9;
+  --text-secondary: #b4c2cc;
+  --text-muted: #8f9ea8;
+  --text-dim: #6c7a84;
 
-  /* Acento Único Cinematográfico (#ef4444) — Sin verde esmeralda */
-  --accent-crimson: #ef4444;
-  --accent-crimson-hover: #dc2626;
-  --accent-crimson-bg: rgba(239, 68, 68, 0.12);
-  --accent-crimson-border: rgba(239, 68, 68, 0.45);
+  /* Acento Primario: Verde Metalizado Anodizado */
+  --accent-crimson: #34b889;
+  --accent-crimson-hover: #4ad4a2;
+  --accent-crimson-bg: rgba(52, 184, 137, 0.14);
+  --accent-crimson-border: rgba(52, 184, 137, 0.48);
 
-  /* Mapeo de tokens heredados para coherencia global Noir */
-  --accent-green: #ef4444;
-  --accent-green-bg: rgba(239, 68, 68, 0.12);
-  --accent-green-border: rgba(239, 68, 68, 0.42);
+  --metallic-green-gradient: linear-gradient(135deg, #1f7a5b 0%, #34b889 52%, #52d6a6 100%);
+  --metallic-gray-gradient: linear-gradient(180deg, #1e242a 0%, #14181c 100%);
 
-  --accent-red: #ef4444;
-  --accent-red-bg: rgba(239, 68, 68, 0.14);
-  --accent-red-border: rgba(239, 68, 68, 0.42);
+  /* Tokens Semánticos Financieros (Verde Metalizado Positivo · Rojo Financiero Negativo) */
+  --accent-green: #3dd69e;
+  --accent-green-bg: rgba(52, 184, 137, 0.15);
+  --accent-green-border: rgba(52, 184, 137, 0.45);
 
-  --accent-cyan: #ffffff;
-  --accent-cyan-bg: rgba(255, 255, 255, 0.08);
+  --accent-red: #f05454;
+  --accent-red-bg: rgba(240, 84, 84, 0.14);
+  --accent-red-border: rgba(240, 84, 84, 0.42);
 
-  --accent-amber: #e4e4e7;
-  --accent-amber-bg: rgba(255, 255, 255, 0.07);
+  --accent-cyan: #5ce0b0;
+  --accent-cyan-bg: rgba(52, 184, 137, 0.12);
 
-  --accent-indigo: #ef4444;
-  --accent-indigo-bg: rgba(239, 68, 68, 0.12);
+  --accent-amber: #d4a853;
+  --accent-amber-bg: rgba(212, 168, 83, 0.12);
 
-  /* Factor Grades (Noir Editorial High-Contrast) */
-  --grade-a-bg: #ffffff;
-  --grade-a-border: #ffffff;
-  --grade-a-text: #000000;
+  --accent-indigo: #34b889;
+  --accent-indigo-bg: rgba(52, 184, 137, 0.14);
 
-  --grade-b-bg: rgba(255, 255, 255, 0.14);
-  --grade-b-border: rgba(255, 255, 255, 0.45);
-  --grade-b-text: #ffffff;
+  /* Factor Grades (Verde Metalizado para A/B, Titanio para C, Ámbar D, Rojo F) */
+  --grade-a-bg: rgba(52, 184, 137, 0.22);
+  --grade-a-border: #34b889;
+  --grade-a-text: #5ce0b0;
 
-  --grade-c-bg: rgba(161, 161, 170, 0.14);
-  --grade-c-border: rgba(161, 161, 170, 0.4);
-  --grade-c-text: #d4d4d8;
+  --grade-b-bg: rgba(52, 184, 137, 0.10);
+  --grade-b-border: rgba(52, 184, 137, 0.45);
+  --grade-b-text: #9be8cc;
 
-  --grade-d-bg: rgba(239, 68, 68, 0.12);
-  --grade-d-border: rgba(239, 68, 68, 0.45);
-  --grade-d-text: #fca5a5;
+  --grade-c-bg: rgba(180, 194, 204, 0.14);
+  --grade-c-border: rgba(180, 194, 204, 0.40);
+  --grade-c-text: #d2dce3;
 
-  --grade-f-bg: #ef4444;
-  --grade-f-border: #ef4444;
-  --grade-f-text: #000000;
+  --grade-d-bg: rgba(212, 168, 83, 0.14);
+  --grade-d-border: rgba(212, 168, 83, 0.45);
+  --grade-d-text: #e6c278;
 
-  /* Sombras controladas (sin suavizado difuso genérico) */
-  --shadow-sm: 0 1px 0 rgba(255, 255, 255, 0.06);
-  --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.72);
-  --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.88);
-  --shadow-glow-green: 0 0 0 1px rgba(239, 68, 68, 0.5);
+  --grade-f-bg: rgba(240, 84, 84, 0.18);
+  --grade-f-border: #f05454;
+  --grade-f-text: #fca5a5;
+
+  /* Sombras controladas */
+  --shadow-sm: 0 1px 0 rgba(255, 255, 255, 0.05);
+  --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.55);
+  --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.72);
+  --shadow-glow-green: 0 0 0 1px rgba(52, 184, 137, 0.5);
 
   /* Curvas Cinematográficas */
   --ease-noir: cubic-bezier(0.16, 1, 0.3, 1);
@@ -89,9 +92,9 @@
   --transition-normal: 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 
   /* Estados Semánticos */
-  --bg-surface-active: rgba(239, 68, 68, 0.14);
-  --state-success: #ffffff;
-  --brand-primary: #ef4444;
+  --bg-surface-active: rgba(52, 184, 137, 0.16);
+  --state-success: #3dd69e;
+  --brand-primary: #34b889;
 
   /* Escala Fluida Multi-Dispositivo */
   --page-px: clamp(12px, 2.5vw, 32px);
@@ -111,16 +114,16 @@
 }
 
 html {
-  scrollbar-color: #27272a #000000;
+  scrollbar-color: #2f3b42 #0f1215;
   scrollbar-width: thin;
-  background-color: #000000;
+  background-color: #0f1215;
 }
 
 body {
   font-family: var(--font-body);
   font-weight: 300;
   letter-spacing: -0.01em;
-  background-color: #000000;
+  background-color: #0f1215;
   color: var(--text-primary);
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
@@ -128,10 +131,10 @@ body {
   min-height: 100vh;
   overflow-x: hidden;
   background-image: radial-gradient(
-    ellipse at center,
-    rgba(139, 69, 69, 0.28) 0%,
-    rgba(20, 20, 20, 0.88) 60%,
-    rgba(0, 0, 0, 0.98) 100%
+    ellipse at 50% 0%,
+    rgba(52, 184, 137, 0.14) 0%,
+    rgba(24, 30, 35, 0.92) 55%,
+    rgba(15, 18, 21, 0.99) 100%
   );
   background-attachment: fixed;
 }
@@ -192,10 +195,10 @@ p {
   border-color: var(--accent-crimson);
 }
 
-/* Tarjetas Editoriales con Hover Cinematográfico (Spec #7) */
+/* Tarjetas Editoriales con Hover Metálico */
 .noir-card {
   position: relative;
-  background: #09090b;
+  background: var(--bg-card);
   border: 1px solid var(--border-subtle);
   border-radius: 0px;
   overflow: hidden;
@@ -203,8 +206,8 @@ p {
 }
 
 .noir-card:hover {
-  border-color: rgba(239, 68, 68, 0.55);
-  background: #101014;
+  border-color: rgba(52, 184, 137, 0.55);
+  background: var(--bg-card-hover);
 }
 
 .noir-card-media {
@@ -228,8 +231,8 @@ p {
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  background: #ef4444;
-  color: #000000;
+  background: var(--metallic-green-gradient);
+  color: #0b1110;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -290,12 +293,12 @@ a:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  outline: 2px solid #ef4444;
+  outline: 2px solid #34b889;
   outline-offset: 2px;
 }
 
 .noir-focus-ring:focus-within {
-  border-color: #ef4444 !important;
+  border-color: #34b889 !important;
 }
 
 /* Scrollbars */
@@ -304,17 +307,17 @@ textarea:focus-visible {
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #000000;
+  background: #0f1215;
 }
 ::-webkit-scrollbar-thumb {
-  background: #27272a;
+  background: #2f3b42;
   border-radius: 0px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #ef4444;
+  background: #34b889;
 }
 
-/* Botones y Controles (0px · Rojo Cinematográfico #ef4444) */
+/* Botones y Controles (0px · Verde Metalizado & Grafito) */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -328,41 +331,41 @@ textarea:focus-visible {
   border-radius: 0px;
   border: 1px solid transparent;
   cursor: pointer;
-  transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
+  transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast), filter var(--transition-fast);
   text-decoration: none;
   white-space: nowrap;
 }
 
 .btn-primary {
-  background: #ef4444;
-  color: #000000;
-  border-color: #ef4444;
-  box-shadow: none;
+  background: var(--metallic-green-gradient);
+  color: #09110e;
+  border-color: #3dd69e;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
 }
 
 .btn-primary:hover {
-  background: #ffffff;
-  color: #000000;
-  border-color: #ffffff;
+  filter: brightness(1.1);
+  color: #060b09;
+  border-color: #5ee0b2;
   transform: translateY(-1px);
 }
 
 .btn-secondary {
-  background: #09090b;
-  color: #d4d4d8;
+  background: var(--bg-secondary);
+  color: #d2dce3;
   border-color: var(--border-subtle);
 }
 
 .btn-secondary:hover {
-  background: #16161b;
-  color: #ffffff;
-  border-color: rgba(255, 255, 255, 0.35);
+  background: var(--bg-surface-hover);
+  color: #f1f5f9;
+  border-color: rgba(52, 184, 137, 0.45);
 }
 
 .btn-active {
-  background: rgba(239, 68, 68, 0.16);
-  color: #ffffff;
-  border-color: #ef4444;
+  background: rgba(52, 184, 137, 0.16);
+  color: #5ce0b0;
+  border-color: #34b889;
 }
 
 /* Insignias de Calificación (0px arquitectónico) */
@@ -413,16 +416,16 @@ textarea:focus-visible {
   color: var(--grade-f-text);
 }
 
-/* Indicadores de Variación % (Alza = Blanco Puro · Baja = Rojo Carmesí) */
+/* Indicadores de Variación % (Alza = Verde Metalizado · Baja = Rojo Financiero) */
 .delta-positive {
-  color: #ffffff;
+  color: #3dd69e;
   display: inline-flex;
   align-items: center;
   gap: 2px;
   font-weight: 700;
 }
 .delta-negative {
-  color: #ef4444;
+  color: #f05454;
   display: inline-flex;
   align-items: center;
   gap: 2px;
@@ -434,7 +437,7 @@ textarea:focus-visible {
 
 /* Inputs y Selects */
 .input-control {
-  background: #09090b;
+  background: #15191d;
   border: 1px solid var(--border-subtle);
   color: var(--text-primary);
   font-family: inherit;
@@ -445,8 +448,8 @@ textarea:focus-visible {
   transition: border-color var(--transition-fast), background-color var(--transition-fast);
 }
 .input-control:focus {
-  border-color: #ef4444;
-  background: #000000;
+  border-color: #34b889;
+  background: #0f1215;
 }
 
 /* Tablas Bursátiles */
@@ -455,7 +458,7 @@ textarea:focus-visible {
   overflow-x: auto;
   border-radius: 0px;
   border: 1px solid var(--border-subtle);
-  background: #09090b;
+  background: #151a1e;
 }
 
 .stock-table {
@@ -467,8 +470,8 @@ textarea:focus-visible {
 }
 
 .stock-table th {
-  background: #000000;
-  color: #a1a1aa;
+  background: #101418;
+  color: #94a3ad;
   font-weight: 700;
   font-size: 0.72rem;
   text-transform: uppercase;
@@ -486,23 +489,23 @@ textarea:focus-visible {
   transition: color var(--transition-fast);
 }
 .stock-table th.sortable:hover {
-  color: #ef4444;
+  color: #3dd69e;
 }
 
 .stock-table td {
   padding: 11px 14px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid rgba(190, 206, 214, 0.08);
   color: var(--text-primary);
   transition: background-color var(--transition-fast);
 }
 
 .stock-table tr:hover td {
-  background: rgba(255, 255, 255, 0.03);
+  background: rgba(52, 184, 137, 0.05);
 }
 
 .stock-table tr.selected td {
-  background: rgba(239, 68, 68, 0.10);
-  border-color: rgba(239, 68, 68, 0.35);
+  background: rgba(52, 184, 137, 0.12);
+  border-color: rgba(52, 184, 137, 0.35);
 }
 
 /* Animaciones Editorial Noir & Hub de Acceso */
@@ -562,8 +565,8 @@ textarea:focus-visible {
 }
 
 @keyframes noirLogoPulse {
-  0%, 100% { filter: drop-shadow(0 0 0 rgba(239, 68, 68, 0)); }
-  50% { filter: drop-shadow(0 0 12px rgba(239, 68, 68, 0.4)); }
+  0%, 100% { filter: drop-shadow(0 0 0 rgba(52, 184, 137, 0)); }
+  50% { filter: drop-shadow(0 0 12px rgba(52, 184, 137, 0.45)); }
 }
 
 .noir-logo-mark {
@@ -634,8 +637,8 @@ th.sticky-col-left {
   position: sticky;
   left: 0;
   z-index: 20;
-  background: #000000 !important;
-  box-shadow: 2px 0 8px rgba(0, 0, 0, 0.65);
+  background: #101418 !important;
+  box-shadow: 2px 0 8px rgba(0, 0, 0, 0.45);
 }
 
 td.sticky-col-left,
@@ -643,20 +646,20 @@ td.sticky-col-left,
   position: sticky;
   left: 0;
   z-index: 11;
-  background: #09090b;
-  box-shadow: 2px 0 8px rgba(0, 0, 0, 0.65);
+  background: #151a1e;
+  box-shadow: 2px 0 8px rgba(0, 0, 0, 0.45);
 }
 
 tr.selected-row td.sticky-col-left {
-  background: #1a0b0b !important;
+  background: #132520 !important;
 }
 
 .data-row-hover:hover {
-  background: rgba(255, 255, 255, 0.03) !important;
+  background: rgba(52, 184, 137, 0.05) !important;
 }
 
 .data-row-hover:hover td.sticky-col-left {
-  background: #141418 !important;
+  background: #1b2429 !important;
 }
 
 /* Modales Adaptativos (0px arquitectónico) */

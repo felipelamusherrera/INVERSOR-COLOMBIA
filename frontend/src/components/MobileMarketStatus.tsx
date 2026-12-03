@@ -46,7 +46,7 @@ function getHorizonChange(stock: StockRecord, horizon: StatusHorizon): number {
 }
 
 /**
- * Vista móvil "Estado del Mercado" (Estética Cinematic Noir 0px + Carmesí #ef4444).
+ * Vista móvil "Estado del Mercado" (Estética Cinematic Noir 0px + Carmesí #34b889).
  */
 export const MobileMarketStatus: React.FC<MobileMarketStatusProps> = ({
   stocks,
@@ -118,41 +118,41 @@ export const MobileMarketStatus: React.FC<MobileMarketStatusProps> = ({
     if (alertTickers.has(stock.ticker.toUpperCase())) {
       return {
         label: 'ALERTA ACTIVA',
-        color: '#000000',
-        bg: '#ef4444',
-        border: '#ef4444',
+        color: '#0f1215',
+        bg: '#34b889',
+        border: '#34b889',
       };
     }
     if ((stock.rsi ?? 50) >= 70) {
       return {
         label: 'SOBRECOMPRA',
-        color: '#ef4444',
-        bg: 'rgba(239, 68, 68, 0.14)',
-        border: 'rgba(239, 68, 68, 0.45)',
+        color: '#e6c278',
+        bg: 'rgba(212, 168, 83, 0.14)',
+        border: 'rgba(212, 168, 83, 0.45)',
       };
     }
     if ((stock.rsi ?? 50) <= 30) {
       return {
         label: 'SOBREVENTA',
-        color: '#ffffff',
-        bg: 'rgba(255, 255, 255, 0.12)',
-        border: 'rgba(255, 255, 255, 0.45)',
+        color: '#3dd69e',
+        bg: 'rgba(52, 184, 137, 0.14)',
+        border: 'rgba(52, 184, 137, 0.45)',
       };
     }
     if (change >= 2) {
       return {
         label: 'IMPULSO',
-        color: '#ffffff',
-        bg: 'rgba(255, 255, 255, 0.10)',
-        border: 'rgba(255, 255, 255, 0.35)',
+        color: '#3dd69e',
+        bg: 'rgba(52, 184, 137, 0.14)',
+        border: 'rgba(52, 184, 137, 0.40)',
       };
     }
     if (change <= -2) {
       return {
         label: 'RETROCESO',
-        color: '#ef4444',
-        bg: 'rgba(239, 68, 68, 0.12)',
-        border: 'rgba(239, 68, 68, 0.4)',
+        color: '#f05454',
+        bg: 'rgba(240, 84, 84, 0.14)',
+        border: 'rgba(240, 84, 84, 0.42)',
       };
     }
     return {
@@ -197,7 +197,7 @@ export const MobileMarketStatus: React.FC<MobileMarketStatusProps> = ({
             }}
           >
             Estado{' '}
-            <span className="font-editorial" style={{ color: '#ef4444', textTransform: 'none' }}>
+            <span className="font-editorial" style={{ color: '#34b889', textTransform: 'none' }}>
               en vivo
             </span>
           </h1>
@@ -213,9 +213,9 @@ export const MobileMarketStatus: React.FC<MobileMarketStatusProps> = ({
             alignItems: 'center',
             gap: '6px',
             padding: '4px 9px',
-            background: 'rgba(239, 68, 68, 0.12)',
-            border: '1px solid rgba(239, 68, 68, 0.45)',
-            color: '#ef4444',
+            background: 'rgba(52, 184, 137, 0.12)',
+            border: '1px solid rgba(52, 184, 137, 0.45)',
+            color: '#34b889',
             fontSize: '0.66rem',
             letterSpacing: '0.1em',
             fontWeight: 800,
@@ -232,9 +232,9 @@ export const MobileMarketStatus: React.FC<MobileMarketStatusProps> = ({
         style={{
           padding: '16px',
           marginBottom: '20px',
-          background: '#09090b',
+          background: '#15191d',
           border: '1px solid rgba(255, 255, 255, 0.16)',
-          borderTop: '2px solid #ef4444',
+          borderTop: '2px solid #34b889',
         }}
       >
         {/* Pestañas 2 vías */}
@@ -265,7 +265,7 @@ export const MobileMarketStatus: React.FC<MobileMarketStatusProps> = ({
                   gap: '6px',
                   padding: '10px 8px',
                   border: 'none',
-                  borderBottom: active ? '2px solid #ef4444' : '2px solid transparent',
+                  borderBottom: active ? '2px solid #34b889' : '2px solid transparent',
                   marginBottom: '-1px',
                   background: 'transparent',
                   color: active ? '#ffffff' : '#71717a',
@@ -276,7 +276,7 @@ export const MobileMarketStatus: React.FC<MobileMarketStatusProps> = ({
                   cursor: 'pointer',
                 }}
               >
-                <Icon size={13} color={active ? '#ef4444' : 'currentColor'} />
+                <Icon size={13} color={active ? '#34b889' : 'currentColor'} />
                 {tab.label}
               </button>
             );
@@ -305,7 +305,7 @@ export const MobileMarketStatus: React.FC<MobileMarketStatusProps> = ({
                 display: 'flex',
                 alignItems: 'center',
                 gap: '8px',
-                background: '#000000',
+                background: '#0f1215',
                 border: '1px solid rgba(255, 255, 255, 0.16)',
                 padding: '10px 12px',
               }}
@@ -353,7 +353,7 @@ export const MobileMarketStatus: React.FC<MobileMarketStatusProps> = ({
               style={{
                 width: '100%',
                 padding: '11px 12px',
-                background: '#000000',
+                background: '#0f1215',
                 border: '1px solid rgba(255, 255, 255, 0.16)',
                 color: '#ffffff',
                 fontSize: '0.88rem',
@@ -394,8 +394,8 @@ export const MobileMarketStatus: React.FC<MobileMarketStatusProps> = ({
                 className="font-mono"
                 style={{
                   padding: '8px 6px',
-                  border: active ? '1px solid #ef4444' : '1px solid rgba(255, 255, 255, 0.12)',
-                  background: active ? 'rgba(239, 68, 68, 0.16)' : '#000000',
+                  border: active ? '1px solid #34b889' : '1px solid rgba(255, 255, 255, 0.12)',
+                  background: active ? 'rgba(52, 184, 137, 0.16)' : '#0f1215',
                   color: active ? '#ffffff' : '#71717a',
                   fontSize: '0.68rem',
                   fontWeight: active ? 800 : 600,
@@ -449,7 +449,7 @@ export const MobileMarketStatus: React.FC<MobileMarketStatusProps> = ({
               alignItems: 'center',
               gap: '4px',
               fontSize: '0.7rem',
-              color: '#ef4444',
+              color: '#34b889',
               fontWeight: 700,
             }}
           >
@@ -540,7 +540,7 @@ export const MobileMarketStatus: React.FC<MobileMarketStatusProps> = ({
                       gap: '3px',
                       fontSize: '0.76rem',
                       fontWeight: 700,
-                      color: isPositive ? '#ffffff' : '#ef4444',
+                      color: isPositive ? '#3dd69e' : '#f05454',
                     }}
                   >
                     {isPositive ? <TrendingUp size={12} /> : <TrendingDown size={12} />}
@@ -571,7 +571,7 @@ export const MobileMarketStatus: React.FC<MobileMarketStatusProps> = ({
                   </span>
                   {stock.target_price != null && stock.target_price > 0 && (
                     <span>
-                      TGT: <strong style={{ color: '#ef4444' }}>${stock.target_price.toFixed(0)}</strong>
+                      TGT: <strong style={{ color: '#34b889' }}>${stock.target_price.toFixed(0)}</strong>
                     </span>
                   )}
                 </div>
@@ -587,7 +587,7 @@ export const MobileMarketStatus: React.FC<MobileMarketStatusProps> = ({
           <div
             style={{
               padding: '28px 16px',
-              background: '#09090b',
+              background: '#15191d',
               border: '1px solid rgba(255, 255, 255, 0.1)',
               textAlign: 'center',
               color: '#a1a1aa',

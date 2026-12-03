@@ -30,9 +30,9 @@ export const MobileSplashScreen: React.FC<MobileSplashScreenProps> = ({
         padding: '32px 24px',
         paddingTop: 'calc(32px + env(safe-area-inset-top, 0px))',
         paddingBottom: 'calc(32px + env(safe-area-inset-bottom, 0px))',
-        backgroundColor: '#000000',
+        backgroundColor: '#0f1215',
         backgroundImage:
-          'radial-gradient(ellipse at center, rgba(139, 69, 69, 0.3) 0%, rgba(16, 16, 18, 0.9) 58%, #000000 100%)',
+          'radial-gradient(ellipse at center, rgba(52, 184, 137, 0.3) 0%, rgba(16, 16, 18, 0.9) 58%, #0f1215 100%)',
         position: 'relative',
         overflow: 'hidden',
         textAlign: 'center',
@@ -46,7 +46,7 @@ export const MobileSplashScreen: React.FC<MobileSplashScreenProps> = ({
           left: 0,
           right: 0,
           height: '1px',
-          background: 'linear-gradient(90deg, transparent 0%, rgba(239, 68, 68, 0.55) 50%, transparent 100%)',
+          background: 'linear-gradient(90deg, transparent 0%, rgba(52, 184, 137, 0.55) 50%, transparent 100%)',
           pointerEvents: 'none',
         }}
       />
@@ -111,7 +111,7 @@ export const MobileSplashScreen: React.FC<MobileSplashScreenProps> = ({
             style={{
               width: '55%',
               height: '100%',
-              background: '#ef4444',
+              background: '#34b889',
             }}
           />
         </div>

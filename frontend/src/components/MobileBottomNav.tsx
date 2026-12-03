@@ -12,7 +12,7 @@ interface MobileBottomNavProps {
 }
 
 /**
- * Navegación inferior móvil persistente de 4 pestañas (Noir 0px + Carmesí #ef4444):
+ * Navegación inferior móvil persistente de 4 pestañas (Noir 0px + Carmesí #34b889):
  * Inicio · Cartera · Estado · Perfil.
  */
 export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
@@ -79,7 +79,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
         left: 0,
         right: 0,
         zIndex: 100,
-        background: '#000000',
+        background: '#0f1215',
         borderTop: '1px solid rgba(255, 255, 255, 0.14)',
         paddingBottom: 'env(safe-area-inset-bottom, 0px)',
       }}
@@ -127,14 +127,14 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
                     left: 0,
                     right: 0,
                     height: '2px',
-                    background: '#ef4444',
+                    background: '#34b889',
                   }}
                 />
               )}
               <IconComp
                 size={20}
                 strokeWidth={item.active ? 2.2 : 1.75}
-                color={item.active ? '#ef4444' : 'currentColor'}
+                color={item.active ? '#34b889' : 'currentColor'}
               />
               <span
                 className="font-mono"

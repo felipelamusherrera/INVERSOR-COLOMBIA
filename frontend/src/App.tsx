@@ -17,7 +17,7 @@ import { AuthView } from './components/AuthView';
 import { UserAdminModule } from './components/UserAdminModule';
 import type { AgentIntentType, ScreenerUIFilterPayload } from './types/agent';
 import { Toaster, toast } from 'sonner';
-import { AlertCircle, RefreshCw, Database, ShieldCheck, ShieldAlert } from 'lucide-react';
+import { AlertCircle, RefreshCw, Database, ShieldCheck, ShieldAlert, ArrowLeft } from 'lucide-react';
 import { PasswordResetModal } from './components/PasswordResetModal';
 import { MobileBottomNav } from './components/MobileBottomNav';
 import { MobileSplashScreen } from './components/MobileSplashScreen';
@@ -39,6 +39,53 @@ export type MainTabType =
   | 'profile'
   | 'user-admin';
 
+const VALID_TABS: MainTabType[] = [
+  'dashboard',
+  'screener',
+  'finviz-screener',
+  'maps',
+  'ai-strategy',
+  'detail',
+  'peers',
+  'watchlist',
+  'status',
+  'profile',
+  'user-admin',
+];
+
+const TAB_LABELS: Record<MainTabType, string> = {
+  dashboard: 'Inicio',
+  screener: 'Screener',
+  'finviz-screener': 'Screener',
+  maps: 'Mapa Sectorial',
+  'ai-strategy': 'Estrategia IA',
+  detail: 'Ficha de Acción',
+  peers: 'Comparador',
+  watchlist: 'Mi Cartera',
+  status: 'Estado del Mercado',
+  profile: 'Perfil',
+  'user-admin': 'Administración',
+};
+
+const NAV_STATE_STORAGE_KEY = 'inversor_colombia_nav_state';
+
+function parseHashNavigation(): { tab: MainTabType | null; ticker: string | null } {
+  try {
+    const rawHash = window.location.hash.replace(/^#\/?/, '').trim();
+    if (!rawHash) return { tab: null, ticker: null };
+    const [tabPart, tickerPart] = rawHash.split('/');
+    if (VALID_TABS.includes(tabPart as MainTabType)) {
+      return {
+        tab: tabPart as MainTabType,
+        ticker: tickerPart ? decodeURIComponent(tickerPart).toUpperCase() : null,
+      };
+    }
+  } catch {
+    // noop
+  }
+  return { tab: null, ticker: null };
+}
+
 function AppContent() {
   const { isMobile } = useViewport();
   const { 
@@ -56,24 +103,31 @@ function AppContent() {
   const [stocks, setStocks] = useState<StockRecord[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [currentTab, setCurrentTab] = useState<MainTabType>('dashboard');
-  const [snapshotDate, setSnapshotDate] = useState<string | null>(null);
-
-  // Redirigir si un usuario no administrador intenta entrar a la pestaña de administración
-  useEffect(() => {
-    if (currentTab === 'user-admin' && !isAdmin) {
-      setCurrentTab('dashboard');
-    }
-  }, [currentTab, isAdmin]);
-
-  // Sistema de Pestañas Múltiples de Acciones (Sin pestaña inicial abierta por defecto)
-  const [openStockTabs, setOpenStockTabs] = useState<string[]>(() => {
+  const [currentTab, setCurrentTab] = useState<MainTabType>(() => {
+    const fromHash = parseHashNavigation();
+    if (fromHash.tab) return fromHash.tab;
     try {
-      const saved = sessionStorage.getItem(OPEN_TABS_SESSION_STORAGE_KEY);
+      const saved = sessionStorage.getItem(NAV_STATE_STORAGE_KEY);
       if (saved) {
         const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed.openStockTabs)) {
-          return parsed.openStockTabs;
+        if (parsed.currentTab && VALID_TABS.includes(parsed.currentTab)) {
+          return parsed.currentTab as MainTabType;
+        }
+      }
+    } catch {
+      // noop
+    }
+    return 'dashboard';
+  });
+  const [tabHistory, setTabHistory] = useState<MainTabType[]>(() => {
+    try {
+      const saved = sessionStorage.getItem(NAV_STATE_STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed.tabHistory)) {
+          return parsed.tabHistory.filter((t: unknown): t is MainTabType =>
+            typeof t === 'string' && VALID_TABS.includes(t as MainTabType)
+          );
         }
       }
     } catch {
@@ -81,7 +135,60 @@ function AppContent() {
     }
     return [];
   });
+  const [snapshotDate, setSnapshotDate] = useState<string | null>(null);
+
+  // Navegación centralizada que registra el módulo anterior para el botón "Volver atrás"
+  const navigateToTab = (nextTab: MainTabType) => {
+    if (nextTab === currentTab) return;
+    setTabHistory(prev => [...prev.slice(-14), currentTab]);
+    setCurrentTab(nextTab);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  // Volver al módulo inmediatamente anterior
+  const handleGoBack = () => {
+    setTabHistory(prev => {
+      if (prev.length === 0) {
+        setCurrentTab('dashboard');
+        return [];
+      }
+      const nextHistory = [...prev];
+      let target = nextHistory.pop() || 'dashboard';
+      // Evitar volver a 'detail' si ya no hay ticker activo
+      if (target === 'detail' && !activeStockTicker) {
+        target = nextHistory.pop() || 'dashboard';
+      }
+      setCurrentTab(target);
+      return nextHistory;
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  // Redirigir si un usuario no administrador intenta entrar a la pestaña de administración
+  useEffect(() => {
+    if (!authLoading && user && currentTab === 'user-admin' && !isAdmin) {
+      setCurrentTab('dashboard');
+    }
+  }, [authLoading, user, currentTab, isAdmin]);
+
+  // Sistema de Pestañas Múltiples de Acciones (Sin pestaña inicial abierta por defecto)
+  const [openStockTabs, setOpenStockTabs] = useState<string[]>(() => {
+    const fromHash = parseHashNavigation();
+    try {
+      const saved = sessionStorage.getItem(OPEN_TABS_SESSION_STORAGE_KEY);
+      const parsed = saved ? JSON.parse(saved) : null;
+      const list: string[] = Array.isArray(parsed?.openStockTabs) ? parsed.openStockTabs : [];
+      if (fromHash.ticker && !list.includes(fromHash.ticker)) {
+        return [...list, fromHash.ticker];
+      }
+      return list;
+    } catch {
+      return fromHash.ticker ? [fromHash.ticker] : [];
+    }
+  });
   const [activeStockTicker, setActiveStockTicker] = useState<string | null>(() => {
+    const fromHash = parseHashNavigation();
+    if (fromHash.ticker) return fromHash.ticker;
     try {
       const saved = sessionStorage.getItem(OPEN_TABS_SESSION_STORAGE_KEY);
       if (saved) {
@@ -94,7 +201,7 @@ function AppContent() {
     return null;
   });
 
-  // Persistir pestañas abiertas mientras la sesión esté activa
+  // Persistir pestañas abiertas, vista actual e historial en sessionStorage y URL hash
   useEffect(() => {
     if (authLoading || !user) return;
     try {
@@ -102,10 +209,21 @@ function AppContent() {
         OPEN_TABS_SESSION_STORAGE_KEY,
         JSON.stringify({ openStockTabs, activeStockTicker })
       );
+      sessionStorage.setItem(
+        NAV_STATE_STORAGE_KEY,
+        JSON.stringify({ currentTab, tabHistory })
+      );
+      const nextHash =
+        currentTab === 'detail' && activeStockTicker
+          ? `#detail/${encodeURIComponent(activeStockTicker)}`
+          : `#${currentTab}`;
+      if (window.location.hash !== nextHash) {
+        window.history.replaceState(null, '', nextHash);
+      }
     } catch (err) {
-      console.warn('Error guardando pestañas de sesión:', err);
+      console.warn('Error guardando estado de navegación:', err);
     }
-  }, [authLoading, user, openStockTabs, activeStockTicker]);
+  }, [authLoading, user, openStockTabs, activeStockTicker, currentTab, tabHistory]);
 
   // Reiniciar pestañas abiertas y vista inicial al cerrar la sesión (manual o por inactividad)
   useEffect(() => {
@@ -113,8 +231,14 @@ function AppContent() {
       setOpenStockTabs([]);
       setActiveStockTicker(null);
       setCurrentTab('dashboard');
+      setTabHistory([]);
       setIsAgentDrawerOpen(false);
       setExternalScreenerFilters(null);
+      try {
+        sessionStorage.removeItem(NAV_STATE_STORAGE_KEY);
+      } catch {
+        // noop
+      }
     }
   }, [authLoading, user]);
 
@@ -268,14 +392,13 @@ function AppContent() {
       setOpenStockTabs(prev => [...prev, tick]);
     }
     setActiveStockTicker(tick);
-    setCurrentTab('detail');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    navigateToTab('detail');
   };
 
   // Cambiar entre pestañas de acciones abiertas
   const handleSwitchStockTab = (ticker: string) => {
     setActiveStockTicker(ticker);
-    setCurrentTab('detail');
+    navigateToTab('detail');
   };
 
   // Cerrar una pestaña de acción abierta
@@ -288,7 +411,7 @@ function AppContent() {
         setActiveStockTicker(updated[updated.length - 1]);
       } else {
         setActiveStockTicker(null);
-        setCurrentTab('screener');
+        handleGoBack();
       }
     }
   };
@@ -316,14 +439,14 @@ function AppContent() {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        background: '#000000',
-        color: '#ffffff',
+        background: '#0f1215',
+        color: '#f1f5f9',
         flexDirection: 'column',
         gap: '18px'
       }}>
         <BrandLogo size="lg" animated />
-        <div className="font-mono" style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.76rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: '#8e8e98' }}>
-          <RefreshCw size={14} className="animate-spin" color="#ef4444" />
+        <div className="font-mono" style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.76rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: '#94a3ad' }}>
+          <RefreshCw size={14} className="animate-spin" color="#34b889" />
           Iniciando Terminal Cuantitativo...
         </div>
       </div>
@@ -435,7 +558,7 @@ function AppContent() {
       {/* Barra de Navegación Institucional */}
       <Navbar
         currentTab={currentTab}
-        setCurrentTab={(tab) => setCurrentTab(tab as MainTabType)}
+        setCurrentTab={(tab) => navigateToTab(tab as MainTabType)}
         stocks={stocks}
         onSelectStock={handleSelectStock}
         selectedStock={currentActiveStock}
@@ -450,6 +573,33 @@ function AppContent() {
 
       {/* Contenedor Principal de Vistas */}
       <main className="main-content">
+        {/* Botón contextual "Volver atrás" para regresar al módulo inmediatamente anterior */}
+        {currentTab !== 'dashboard' && currentTab !== 'detail' && (
+          <div style={{ maxWidth: '1600px', margin: '0 auto', padding: '12px var(--page-px, 20px) 0 var(--page-px, 20px)' }}>
+            <button
+              type="button"
+              onClick={handleGoBack}
+              className="btn btn-secondary"
+              style={{
+                padding: '6px 12px',
+                fontSize: '0.78rem',
+                fontWeight: 600,
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '6px',
+              }}
+              title="Volver al módulo inmediatamente anterior"
+            >
+              <ArrowLeft size={14} color="var(--brand-primary)" />
+              Volver atrás
+              {tabHistory.length > 0 && (
+                <span style={{ color: 'var(--text-muted)', fontWeight: 500 }}>
+                  · {TAB_LABELS[tabHistory[tabHistory.length - 1]]}
+                </span>
+              )}
+            </button>
+          </div>
+        )}
         {loading && stocks.length === 0 ? (
           isMobile ? (
             <MobileSplashScreen
@@ -501,7 +651,7 @@ function AppContent() {
               <MarketOverview
                 stocks={stocks}
                 onSelectStock={handleSelectStock}
-                onGoToScreener={() => setCurrentTab('screener')}
+                onGoToScreener={() => navigateToTab('screener')}
                 snapshotDate={snapshotDate}
               />
             )}
@@ -537,11 +687,11 @@ function AppContent() {
 
             {/* 5. Análisis Detallado (Multi-Pestaña) */}
             {currentTab === 'detail' && currentActiveStock && (
-              <ErrorBoundary fallbackTitle={`Error al cargar el análisis de ${currentActiveStock.ticker}`} onReset={() => setCurrentTab('screener')}>
+              <ErrorBoundary fallbackTitle={`Error al cargar el análisis de ${currentActiveStock.ticker}`} onReset={handleGoBack}>
                 <StockDetail
                   key={currentActiveStock.ticker}
                   stock={currentActiveStock}
-                  onBack={() => setCurrentTab('screener')}
+                  onBack={handleGoBack}
                   onToggleWatchlist={handleToggleWatchlist}
                   isWatchlisted={watchlist.includes(currentActiveStock.ticker)}
                   allStocks={stocks}
@@ -568,7 +718,7 @@ function AppContent() {
                 watchlist={watchlist}
                 onToggleWatchlist={handleToggleWatchlist}
                 onSelectStock={handleSelectStock}
-                onGoToScreener={() => setCurrentTab('screener')}
+                onGoToScreener={() => navigateToTab('screener')}
                 onAuditPortfolioWithAI={() =>
                   handleTriggerAgentPrompt(
                     'Audita el estado actual de mi cartera: posiciones abiertas, peso porcentual por acción, concentración sectorial y liquidez en efectivo disponible.',
@@ -592,7 +742,7 @@ function AppContent() {
               <MobileProfileView
                 stocksCount={stocks.length}
                 watchlistCount={watchlist.length}
-                onNavigateTab={(tab) => setCurrentTab(tab as MainTabType)}
+                onNavigateTab={(tab) => navigateToTab(tab as MainTabType)}
                 onOpenAgentDrawer={() => setIsAgentDrawerOpen(true)}
               />
             )}
@@ -605,7 +755,7 @@ function AppContent() {
                 <MarketOverview
                   stocks={stocks}
                   onSelectStock={handleSelectStock}
-                  onGoToScreener={() => setCurrentTab('screener')}
+                  onGoToScreener={() => navigateToTab('screener')}
                   snapshotDate={snapshotDate}
                 />
               )
@@ -623,7 +773,7 @@ function AppContent() {
         activeStock={currentActiveStock}
         currentTab={currentTab}
         onSelectStock={handleSelectStock}
-        onNavigateTab={(tab: string) => setCurrentTab(tab as MainTabType)}
+        onNavigateTab={(tab: string) => navigateToTab(tab as MainTabType)}
         externalPromptTrigger={agentExternalTrigger}
         onApplyScreenerFilters={(filters) => {
           setExternalScreenerFilters({ filters, timestamp: Date.now() });
@@ -634,19 +784,19 @@ function AppContent() {
       {/* Barra Inferior Fija en Dispositivos Móviles */}
       <MobileBottomNav
         currentTab={currentTab}
-        setCurrentTab={(tab) => setCurrentTab(tab as MainTabType)}
+        setCurrentTab={(tab) => navigateToTab(tab as MainTabType)}
         isAdmin={isAdmin}
         onToggleAgentDrawer={() => setIsAgentDrawerOpen(!isAgentDrawerOpen)}
         isAgentDrawerOpen={isAgentDrawerOpen}
         activeStockTicker={activeStockTicker}
       />
 
-      {/* Footer Institucional Noir (Deep Charcoal + Ghost Brand Mark) */}
+      {/* Footer Institucional (Gris Grafito + Verde Metalizado + Ghost Brand Mark) */}
       <footer
         className="footer"
         style={{
-          background: '#09090b',
-          borderTop: '1px solid rgba(255, 255, 255, 0.12)',
+          background: '#15191d',
+          borderTop: '1px solid rgba(190, 206, 214, 0.14)',
           position: 'relative',
           overflow: 'hidden',
         }}
@@ -665,22 +815,22 @@ function AppContent() {
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap', textAlign: 'left' }}>
-            <div style={{ width: '6px', height: '6px', background: '#ef4444', flexShrink: 0 }} />
-            <span className="font-display" style={{ fontWeight: 800, color: '#ffffff', letterSpacing: '-0.02em', textTransform: 'uppercase' }}>
+            <div style={{ width: '6px', height: '6px', background: '#34b889', flexShrink: 0 }} />
+            <span className="font-display" style={{ fontWeight: 800, color: '#f1f5f9', letterSpacing: '-0.02em', textTransform: 'uppercase' }}>
               Inversor Colombia
             </span>
-            <span style={{ color: '#71717a', fontSize: '0.78rem' }}>
+            <span style={{ color: '#94a3ad', fontSize: '0.78rem' }}>
               — Terminal Cuantitativo Factorial &amp; Comité de Análisis
             </span>
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '16px', fontSize: '0.72rem', flexWrap: 'wrap', color: '#a1a1aa' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '16px', fontSize: '0.72rem', flexWrap: 'wrap', color: '#94a3ad' }}>
             <span className="font-mono" style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
-              <Database size={13} color="#ef4444" />
+              <Database size={13} color="#34b889" />
               SUPABASE · 103 MÉTRICAS
             </span>
             <span className="font-mono" style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
-              <ShieldCheck size={13} color="#ffffff" />
+              <ShieldCheck size={13} color="#3dd69e" />
               ACCESO RLS
             </span>
             <BrandLogo size="sm" variant="ghost" />

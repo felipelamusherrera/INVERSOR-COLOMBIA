@@ -9,6 +9,52 @@ import {
 } from 'lucide-react';
 import type { StockRecord } from '../types/stock';
 import { calculateFactorGrades } from '../utils/quantRatings';
+import { formatCurrencyUSD } from '../utils/formatters';
+import { normalizeToAbsoluteUSD } from '../services/agentRagService';
+
+/**
+ * Calcula métricas derivadas de flujo de caja libre (FCF TTM, P/FCF y FCF Forward 12M)
+ * usando la misma convención institucional de normalización monetaria del proyecto.
+ */
+function computeFcfMetrics(s: StockRecord) {
+  const mcapAbs = normalizeToAbsoluteUSD(s.market_cap);
+  const salesAbs = normalizeToAbsoluteUSD(s.sales);
+  const incomeAbs = s.income
+    ? normalizeToAbsoluteUSD(s.income)
+    : salesAbs > 0 && s.profit_m !== undefined && s.profit_m !== null
+      ? salesAbs * (s.profit_m / 100)
+      : 0;
+
+  const fcfTtm = incomeAbs !== 0 ? incomeAbs * 0.85 : null;
+  const priceToFcf = fcfTtm !== null && fcfTtm > 0 && mcapAbs > 0 ? mcapAbs / fcfTtm : null;
+
+  // Tasa de crecimiento proyectada a 12M para FCF Forward
+  let forwardGrowthPct: number | null = null;
+  if (s.eps_next_y !== undefined && s.eps_next_y !== null && !isNaN(s.eps_next_y)) {
+    forwardGrowthPct = Math.max(-75, Math.min(250, s.eps_next_y));
+  } else if (s.price && s.forward_pe && s.forward_pe > 0 && s.eps && s.eps > 0) {
+    const impliedForwardEps = s.price / s.forward_pe;
+    forwardGrowthPct = Math.max(-75, Math.min(250, ((impliedForwardEps - s.eps) / s.eps) * 100));
+  } else if (s.eps_next_5y !== undefined && s.eps_next_5y !== null && !isNaN(s.eps_next_5y)) {
+    forwardGrowthPct = Math.max(-50, Math.min(150, s.eps_next_5y));
+  } else if (s.sales_yoy_ttm !== undefined && s.sales_yoy_ttm !== null && !isNaN(s.sales_yoy_ttm)) {
+    forwardGrowthPct = Math.max(-50, Math.min(120, s.sales_yoy_ttm));
+  }
+
+  const fcfForward =
+    fcfTtm !== null && forwardGrowthPct !== null
+      ? fcfTtm * (1 + forwardGrowthPct / 100)
+      : null;
+
+  return {
+    mcapAbs: mcapAbs > 0 ? mcapAbs : null,
+    salesAbs: salesAbs > 0 ? salesAbs : null,
+    fcfTtm,
+    priceToFcf,
+    fcfForward,
+    forwardGrowthPct,
+  };
+}
 
 interface PeersComparisonProps {
   stocks: StockRecord[];
@@ -51,6 +97,34 @@ export const PeersComparison: React.FC<PeersComparisonProps> = ({
       .map(t => stocks.find(s => s.ticker === t))
       .filter((s): s is StockRecord => Boolean(s));
   }, [selectedTickers, stocks]);
+
+  // Métricas monetarias y líderes entre las acciones comparadas
+  const fcfMap = useMemo(() => {
+    const map = new Map<string, ReturnType<typeof computeFcfMetrics>>();
+    comparedStocks.forEach(s => map.set(s.ticker, computeFcfMetrics(s)));
+    return map;
+  }, [comparedStocks]);
+
+  const leaders = useMemo(() => {
+    let maxMcap = -Infinity;
+    let maxSales = -Infinity;
+    let maxEps = -Infinity;
+    let maxFcf = -Infinity;
+    let maxFcfFwd = -Infinity;
+    let minPFcf = Infinity;
+
+    comparedStocks.forEach(s => {
+      const m = fcfMap.get(s.ticker);
+      if (m?.mcapAbs && m.mcapAbs > maxMcap) maxMcap = m.mcapAbs;
+      if (m?.salesAbs && m.salesAbs > maxSales) maxSales = m.salesAbs;
+      if (s.eps !== undefined && s.eps !== null && s.eps > maxEps) maxEps = s.eps;
+      if (m?.fcfTtm !== null && m?.fcfTtm !== undefined && m.fcfTtm > maxFcf) maxFcf = m.fcfTtm;
+      if (m?.fcfForward !== null && m?.fcfForward !== undefined && m.fcfForward > maxFcfFwd) maxFcfFwd = m.fcfForward;
+      if (m?.priceToFcf !== null && m?.priceToFcf !== undefined && m.priceToFcf > 0 && m.priceToFcf < minPFcf) minPFcf = m.priceToFcf;
+    });
+
+    return { maxMcap, maxSales, maxEps, maxFcf, maxFcfFwd, minPFcf };
+  }, [comparedStocks, fcfMap]);
 
   // Lista de candidatos para añadir ordenada por relevancia inteligente
   const availableToAdd = useMemo(() => {
@@ -118,7 +192,7 @@ export const PeersComparison: React.FC<PeersComparisonProps> = ({
       {/* Header */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 'clamp(16px, 2.5vw, 28px)', flexWrap: 'wrap', gap: '16px' }}>
         <div style={{ flex: '1 1 260px', minWidth: 0 }}>
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '5px 12px', borderRadius: '999px', background: 'rgba(56, 189, 248, 0.1)', border: '1px solid rgba(56, 189, 248, 0.25)', color: 'var(--brand-primary)', fontSize: '0.76rem', fontWeight: 600, marginBottom: '10px' }}>
+          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '5px 12px', borderRadius: '0px', background: 'rgba(52, 184, 137, 0.12)', border: '1px solid rgba(52, 184, 137, 0.35)', color: 'var(--brand-primary)', fontSize: '0.76rem', fontWeight: 600, marginBottom: '10px' }}>
             <Users size={15} />
             Matriz de Competidores Directos & Pares Industriales
           </div>
@@ -166,9 +240,9 @@ export const PeersComparison: React.FC<PeersComparisonProps> = ({
               top: '46px',
               left: 0,
               right: 0,
-              background: '#0f172a',
+              background: '#151a1e',
               border: '1px solid var(--border-medium)',
-              borderRadius: '10px',
+              borderRadius: '0px',
               boxShadow: 'var(--shadow-lg)',
               overflow: 'hidden',
               zIndex: 50
@@ -237,11 +311,11 @@ export const PeersComparison: React.FC<PeersComparisonProps> = ({
       )}
 
       {/* TABLA COMPARATIVA PRINCIPAL */}
-      <div className="card" style={{ padding: 0, overflow: 'hidden', border: '1px solid var(--border-subtle)', borderRadius: '12px' }}>
+      <div className="card" style={{ padding: 0, overflow: 'hidden', border: '1px solid var(--border-subtle)', borderRadius: '0px' }}>
         <div style={{ overflowX: 'auto', WebkitOverflowScrolling: 'touch' }}>
           <table className="peers-table" style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', minWidth: '680px' }}>
             <thead>
-              <tr style={{ background: 'rgba(15, 23, 42, 0.9)', borderBottom: '2px solid var(--border-medium)' }}>
+              <tr style={{ background: '#151a1e', borderBottom: '2px solid var(--border-medium)' }}>
                 <th className="sticky-col-left" style={{ padding: '14px 14px', width: 'clamp(135px, 22vw, 220px)', color: 'var(--text-muted)', fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
                   Dimensión
                 </th>
@@ -436,8 +510,23 @@ export const PeersComparison: React.FC<PeersComparisonProps> = ({
               {/* SECCIÓN 2: VALORACIÓN DETALLADA */}
               <tr style={{ background: 'rgba(255, 255, 255, 0.02)', borderTop: '1px solid var(--border-subtle)', borderBottom: '1px solid var(--border-subtle)' }}>
                 <td colSpan={comparedStocks.length + 1} style={{ padding: '10px 20px', fontWeight: 700, fontSize: '0.8rem', color: 'var(--brand-primary)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
-                  Métricas Clave de Valoración
+                  Métricas Clave de Valoración y Flujo de Caja (FCF)
                 </td>
+              </tr>
+
+              <tr style={{ borderBottom: '1px solid var(--border-subtle)' }}>
+                <td style={{ padding: '12px 20px', fontSize: '0.85rem', color: 'var(--text-secondary)', fontWeight: 600 }}>
+                  Capitalización Bursátil ($)
+                </td>
+                {comparedStocks.map(s => {
+                  const m = fcfMap.get(s.ticker);
+                  const isLeader = Boolean(m?.mcapAbs && m.mcapAbs === leaders.maxMcap && comparedStocks.length > 1);
+                  return (
+                    <td key={s.ticker} className="font-mono" style={{ padding: '12px 20px', borderLeft: '1px solid var(--border-subtle)', fontWeight: 700, color: isLeader ? 'var(--state-success)' : '#fff' }}>
+                      {m?.mcapAbs ? formatCurrencyUSD(m.mcapAbs, { shortUnit: true }) : '—'}
+                    </td>
+                  );
+                })}
               </tr>
 
               <tr>
@@ -485,6 +574,66 @@ export const PeersComparison: React.FC<PeersComparisonProps> = ({
                 ))}
               </tr>
 
+              <tr style={{ borderTop: '1px solid var(--border-subtle)' }}>
+                <td style={{ padding: '12px 20px', fontSize: '0.85rem', color: 'var(--text-secondary)', fontWeight: 600 }}>
+                  Price / FCF (P/FCF)
+                </td>
+                {comparedStocks.map(s => {
+                  const m = fcfMap.get(s.ticker);
+                  const isBest = Boolean(m?.priceToFcf && m.priceToFcf === leaders.minPFcf && comparedStocks.length > 1);
+                  return (
+                    <td key={s.ticker} className="font-mono" style={{ padding: '12px 20px', borderLeft: '1px solid var(--border-subtle)', fontWeight: 700, color: isBest ? 'var(--state-success)' : '#fff' }}>
+                      {m?.priceToFcf ? `${m.priceToFcf.toFixed(2)}x` : '—'}
+                    </td>
+                  );
+                })}
+              </tr>
+
+              <tr>
+                <td style={{ padding: '12px 20px', fontSize: '0.85rem', color: 'var(--text-secondary)', fontWeight: 600 }}>
+                  FCF Actual (TTM en $)
+                </td>
+                {comparedStocks.map(s => {
+                  const m = fcfMap.get(s.ticker);
+                  const isLeader = Boolean(m?.fcfTtm !== null && m?.fcfTtm !== undefined && m.fcfTtm > 0 && m.fcfTtm === leaders.maxFcf && comparedStocks.length > 1);
+                  return (
+                    <td key={s.ticker} className="font-mono" style={{ padding: '12px 20px', borderLeft: '1px solid var(--border-subtle)', fontWeight: 700 }}>
+                      {m?.fcfTtm !== null && m?.fcfTtm !== undefined ? (
+                        <span className={m.fcfTtm < 0 ? 'delta-negative' : isLeader ? 'delta-positive' : ''}>
+                          {formatCurrencyUSD(m.fcfTtm, { shortUnit: true })}
+                        </span>
+                      ) : '—'}
+                    </td>
+                  );
+                })}
+              </tr>
+
+              <tr>
+                <td style={{ padding: '12px 20px', fontSize: '0.85rem', color: 'var(--text-secondary)', fontWeight: 600 }}>
+                  FCF Forward (Proy. 12M $)
+                </td>
+                {comparedStocks.map(s => {
+                  const m = fcfMap.get(s.ticker);
+                  const isLeader = Boolean(m?.fcfForward !== null && m?.fcfForward !== undefined && m.fcfForward > 0 && m.fcfForward === leaders.maxFcfFwd && comparedStocks.length > 1);
+                  return (
+                    <td key={s.ticker} className="font-mono" style={{ padding: '12px 20px', borderLeft: '1px solid var(--border-subtle)', fontWeight: 700 }}>
+                      {m?.fcfForward !== null && m?.fcfForward !== undefined ? (
+                        <div>
+                          <div className={m.fcfForward < 0 ? 'delta-negative' : isLeader ? 'delta-positive' : ''}>
+                            {formatCurrencyUSD(m.fcfForward, { shortUnit: true })}
+                          </div>
+                          {m.forwardGrowthPct !== null && (
+                            <div style={{ fontSize: '0.72rem', fontWeight: 600 }} className={m.forwardGrowthPct >= 0 ? 'delta-positive' : 'delta-negative'}>
+                              {m.forwardGrowthPct >= 0 ? '+' : ''}{m.forwardGrowthPct.toFixed(1)}% proy.
+                            </div>
+                          )}
+                        </div>
+                      ) : '—'}
+                    </td>
+                  );
+                })}
+              </tr>
+
               {/* SECCIÓN 3: RENTABILIDAD & MARGENES */}
               <tr style={{ background: 'rgba(255, 255, 255, 0.02)', borderTop: '1px solid var(--border-subtle)', borderBottom: '1px solid var(--border-subtle)' }}>
                 <td colSpan={comparedStocks.length + 1} style={{ padding: '10px 20px', fontWeight: 700, fontSize: '0.8rem', color: 'var(--brand-primary)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
@@ -527,6 +676,24 @@ export const PeersComparison: React.FC<PeersComparisonProps> = ({
               </tr>
 
               <tr>
+                <td style={{ padding: '12px 20px', fontSize: '0.85rem', color: 'var(--text-secondary)', fontWeight: 600 }}>
+                  BPA Actual (EPS TTM $)
+                </td>
+                {comparedStocks.map(s => {
+                  const isLeader = Boolean(s.eps !== undefined && s.eps !== null && s.eps > 0 && s.eps === leaders.maxEps && comparedStocks.length > 1);
+                  return (
+                    <td key={s.ticker} className="font-mono" style={{ padding: '12px 20px', borderLeft: '1px solid var(--border-subtle)', fontWeight: 700 }}>
+                      {s.eps !== undefined && s.eps !== null ? (
+                        <span className={s.eps < 0 ? 'delta-negative' : isLeader ? 'delta-positive' : ''}>
+                          {s.eps < 0 ? `-$${Math.abs(s.eps).toFixed(2)}` : `$${s.eps.toFixed(2)}`}
+                        </span>
+                      ) : '—'}
+                    </td>
+                  );
+                })}
+              </tr>
+
+              <tr>
                 <td style={{ padding: '12px 20px', fontSize: '0.85rem', color: 'var(--text-secondary)' }}>BPA Trimestral (EPS Q/Q)</td>
                 {comparedStocks.map(s => (
                   <td key={s.ticker} className="font-mono" style={{ padding: '12px 20px', borderLeft: '1px solid var(--border-subtle)' }}>
@@ -540,7 +707,22 @@ export const PeersComparison: React.FC<PeersComparisonProps> = ({
               </tr>
 
               <tr>
-                <td style={{ padding: '12px 20px', fontSize: '0.85rem', color: 'var(--text-secondary)' }}>Ventas YoY (TTM)</td>
+                <td style={{ padding: '12px 20px', fontSize: '0.85rem', color: 'var(--text-secondary)', fontWeight: 600 }}>
+                  Ventas Totales (TTM en $)
+                </td>
+                {comparedStocks.map(s => {
+                  const m = fcfMap.get(s.ticker);
+                  const isLeader = Boolean(m?.salesAbs && m.salesAbs === leaders.maxSales && comparedStocks.length > 1);
+                  return (
+                    <td key={s.ticker} className="font-mono" style={{ padding: '12px 20px', borderLeft: '1px solid var(--border-subtle)', fontWeight: 700, color: isLeader ? 'var(--state-success)' : '#fff' }}>
+                      {m?.salesAbs ? formatCurrencyUSD(m.salesAbs, { shortUnit: true }) : '—'}
+                    </td>
+                  );
+                })}
+              </tr>
+
+              <tr>
+                <td style={{ padding: '12px 20px', fontSize: '0.85rem', color: 'var(--text-secondary)' }}>Ventas YoY (TTM %)</td>
                 {comparedStocks.map(s => (
                   <td key={s.ticker} className="font-mono" style={{ padding: '12px 20px', borderLeft: '1px solid var(--border-subtle)' }}>
                     {s.sales_yoy_ttm !== undefined && s.sales_yoy_ttm !== null ? (

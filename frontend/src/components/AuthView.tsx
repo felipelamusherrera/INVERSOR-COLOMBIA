@@ -41,10 +41,12 @@ const noirInputStyle: React.CSSProperties = {
   width: '100%',
   padding: '12px 14px 12px 38px',
   borderRadius: '0px',
-  background: '#000000',
+  background: '#0f1215',
+  border: '1px solid rgba(255, 255, 255, 0.14)',
   color: '#ffffff',
   fontSize: '0.9rem',
   fontWeight: 400,
+  outline: 'none',
   boxSizing: 'border-box',
   transition: 'border-color 0.2s cubic-bezier(0.16, 1, 0.3, 1)',
 };
@@ -199,7 +201,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
           justifyContent: 'center',
           padding: '24px',
           background:
-            'radial-gradient(ellipse at center, rgba(139, 69, 69, 0.28) 0%, rgba(20, 20, 20, 0.9) 60%, #000000 100%)',
+            'radial-gradient(ellipse at center, rgba(52, 184, 137, 0.28) 0%, rgba(20, 20, 20, 0.9) 60%, #0f1215 100%)',
         }}
       >
         <div
@@ -209,8 +211,8 @@ export const AuthView: React.FC<AuthViewProps> = ({
             width: '100%',
             padding: '40px 32px',
             borderRadius: '0px',
-            background: '#09090b',
-            border: '1px solid rgba(239, 68, 68, 0.45)',
+            background: '#15191d',
+            border: '1px solid rgba(52, 184, 137, 0.45)',
             textAlign: 'center',
           }}
         >
@@ -218,13 +220,13 @@ export const AuthView: React.FC<AuthViewProps> = ({
             style={{
               width: '56px',
               height: '56px',
-              background: 'rgba(239, 68, 68, 0.12)',
-              border: '1px solid #ef4444',
+              background: 'rgba(52, 184, 137, 0.12)',
+              border: '1px solid #34b889',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
               margin: '0 auto 22px',
-              color: '#ef4444',
+              color: '#34b889',
             }}
           >
             <MailCheck size={28} />
@@ -253,7 +255,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
 
           <div
             style={{
-              background: '#000000',
+              background: '#0f1215',
               padding: '16px',
               textAlign: 'left',
               marginBottom: '26px',
@@ -261,7 +263,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
             }}
           >
             <div style={{ display: 'flex', gap: '10px', alignItems: 'flex-start' }}>
-              <CheckCircle2 size={18} color="#ef4444" style={{ flexShrink: 0, marginTop: '2px' }} />
+              <CheckCircle2 size={18} color="#34b889" style={{ flexShrink: 0, marginTop: '2px' }} />
               <div style={{ fontSize: '0.82rem', color: '#a1a1aa', lineHeight: 1.5 }}>
                 1. Abre tu bandeja de entrada (o carpeta de spam).
                 <br />
@@ -330,9 +332,9 @@ export const AuthView: React.FC<AuthViewProps> = ({
         width: '100%',
         position: 'relative',
         overflow: 'hidden',
-        backgroundColor: '#000000',
+        backgroundColor: '#0f1215',
         backgroundImage:
-          'radial-gradient(640px circle at var(--mx, 30%) var(--my, 35%), rgba(239, 68, 68, 0.16), transparent 62%), radial-gradient(ellipse at center, rgba(139, 69, 69, 0.22) 0%, rgba(12, 12, 14, 0.92) 60%, #000000 100%)',
+          'radial-gradient(640px circle at var(--mx, 30%) var(--my, 35%), rgba(52, 184, 137, 0.16), transparent 62%), radial-gradient(ellipse at center, rgba(52, 184, 137, 0.22) 0%, rgba(12, 12, 14, 0.92) 60%, #0f1215 100%)',
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'space-between',
@@ -347,7 +349,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
           left: 0,
           right: 0,
           height: '1px',
-          background: 'linear-gradient(90deg, transparent 0%, rgba(239, 68, 68, 0.55) 50%, transparent 100%)',
+          background: 'linear-gradient(90deg, transparent 0%, rgba(52, 184, 137, 0.55) 50%, transparent 100%)',
           pointerEvents: 'none',
           zIndex: 1,
         }}
@@ -381,7 +383,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
             textTransform: 'uppercase',
           }}
         >
-          <span style={{ width: '6px', height: '6px', background: '#ef4444', display: 'inline-block' }} className="animate-pulse" />
+          <span style={{ width: '6px', height: '6px', background: '#34b889', display: 'inline-block' }} className="animate-pulse" />
           ACCESO PRIVADO · WALL STREET
         </div>
       </div>
@@ -410,7 +412,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
               fontSize: '0.72rem',
               letterSpacing: '0.18em',
               textTransform: 'uppercase',
-              color: '#ef4444',
+              color: '#34b889',
               fontWeight: 700,
             }}
           >
@@ -432,7 +434,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
             <span
               className="font-editorial"
               style={{
-                color: '#ef4444',
+                color: '#34b889',
                 fontWeight: 300,
                 fontSize: '1.08em',
               }}
@@ -497,7 +499,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
                     fontSize: '0.64rem',
                     letterSpacing: '0.12em',
                     textTransform: 'uppercase',
-                    color: '#ef4444',
+                    color: '#34b889',
                     fontWeight: 700,
                     marginTop: '4px',
                   }}
@@ -516,9 +518,9 @@ export const AuthView: React.FC<AuthViewProps> = ({
             width: '100%',
             maxWidth: mode === 'register' ? '600px' : '460px',
             justifySelf: isMobile ? 'stretch' : 'end',
-            background: '#09090b',
+            background: '#15191d',
             border: '1px solid rgba(255, 255, 255, 0.18)',
-            borderTop: '2px solid #ef4444',
+            borderTop: '2px solid #34b889',
             padding: isMobile ? '22px 18px' : '34px 32px',
             boxShadow: '0 28px 70px rgba(0, 0, 0, 0.85)',
             transition: 'max-width 0.35s cubic-bezier(0.16, 1, 0.3, 1)',
@@ -548,7 +550,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
                     padding: '12px 8px',
                     background: 'transparent',
                     border: 'none',
-                    borderBottom: active ? '2px solid #ef4444' : '2px solid transparent',
+                    borderBottom: active ? '2px solid #34b889' : '2px solid transparent',
                     marginBottom: '-1px',
                     color: active ? '#ffffff' : '#71717a',
                     fontWeight: active ? 700 : 500,
@@ -617,7 +619,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
                     style={{
                       background: 'transparent',
                       border: 'none',
-                      color: '#ef4444',
+                      color: '#34b889',
                       fontSize: '0.74rem',
                       fontWeight: 600,
                       cursor: 'pointer',
@@ -839,8 +841,8 @@ export const AuthView: React.FC<AuthViewProps> = ({
 
               <div
                 style={{
-                  background: '#000000',
-                  borderLeft: '2px solid #ef4444',
+                  background: '#0f1215',
+                  borderLeft: '2px solid #34b889',
                   padding: '10px 12px',
                   fontSize: '0.76rem',
                   color: '#a1a1aa',
@@ -892,7 +894,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
         <div className="noir-ticker-track font-mono" style={{ fontSize: '0.7rem', letterSpacing: '0.14em', color: '#71717a' }}>
           {[...EDITORIAL_TICKERS, ...EDITORIAL_TICKERS].map((item, idx) => (
             <span key={idx} style={{ display: 'inline-flex', alignItems: 'center', gap: '16px', paddingRight: '32px' }}>
-              <span style={{ width: '4px', height: '4px', background: '#ef4444', display: 'inline-block' }} />
+              <span style={{ width: '4px', height: '4px', background: '#34b889', display: 'inline-block' }} />
               {item}
             </span>
           ))}

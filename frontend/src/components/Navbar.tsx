@@ -154,7 +154,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           top: 'calc(100% + 6px)',
           left: 0,
           right: 0,
-          background: '#09090b',
+          background: '#15191d',
           border: '1px solid var(--border-medium)',
           borderRadius: '0px',
           boxShadow: 'var(--shadow-lg)',
@@ -252,7 +252,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   style={{
                     width: '6px',
                     height: '6px',
-                    background: isMarketOpen ? '#ef4444' : '#71717a',
+                    background: isMarketOpen ? '#34b889' : '#71717a',
                     display: 'inline-block',
                   }}
                 />
@@ -280,12 +280,12 @@ export const Navbar: React.FC<NavbarProps> = ({
                   height: '34px',
                   borderRadius: '0px',
                   background: mobileSearchOpen
-                    ? 'rgba(239, 68, 68, 0.16)'
+                    ? 'rgba(52, 184, 137, 0.16)'
                     : 'var(--bg-surface)',
                   border: mobileSearchOpen
-                    ? '1px solid #ef4444'
+                    ? '1px solid #34b889'
                     : '1px solid var(--border-subtle)',
-                  color: mobileSearchOpen ? '#ef4444' : '#ffffff',
+                  color: mobileSearchOpen ? '#34b889' : '#ffffff',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -301,7 +301,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     display: 'flex',
                     alignItems: 'center',
                     gap: '5px',
-                    background: '#09090b',
+                    background: '#15191d',
                     padding: '3px 6px',
                     borderRadius: '0px',
                     border: '1px solid var(--border-subtle)',
@@ -312,8 +312,8 @@ export const Navbar: React.FC<NavbarProps> = ({
                       width: '25px',
                       height: '25px',
                       borderRadius: '0px',
-                      background: isAdmin ? '#ef4444' : '#ffffff',
-                      color: '#000000',
+                      background: isAdmin ? '#34b889' : '#ffffff',
+                      color: '#0f1215',
                       fontWeight: 800,
                       fontSize: '0.7rem',
                       display: 'flex',
@@ -451,7 +451,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               style={{
                 display: 'flex',
                 alignItems: 'center',
-                background: '#09090b',
+                background: '#15191d',
                 border: '1px solid var(--border-subtle)',
                 borderRadius: '0px',
                 padding: '6px 10px',
@@ -570,9 +570,9 @@ export const Navbar: React.FC<NavbarProps> = ({
                   padding: '6px 11px',
                   fontSize: '0.74rem',
                   fontWeight: 800,
-                  background: currentTab === 'user-admin' ? '#ef4444' : '#09090b',
-                  border: currentTab === 'user-admin' ? '1px solid #ef4444' : '1px solid rgba(255, 255, 255, 0.16)',
-                  color: currentTab === 'user-admin' ? '#000000' : '#ffffff',
+                  background: currentTab === 'user-admin' ? '#34b889' : '#15191d',
+                  border: currentTab === 'user-admin' ? '1px solid #34b889' : '1px solid rgba(255, 255, 255, 0.16)',
+                  color: currentTab === 'user-admin' ? '#0f1215' : '#ffffff',
                   display: 'flex',
                   alignItems: 'center',
                   gap: '5px',
@@ -580,7 +580,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 onClick={() => setCurrentTab('user-admin')}
                 title="Panel Administrativo de Usuarios"
               >
-                <Users size={14} color={currentTab === 'user-admin' ? '#000000' : '#ef4444'} />
+                <Users size={14} color={currentTab === 'user-admin' ? '#0f1215' : '#34b889'} />
                 Gestión Usuarios
               </button>
             )}
@@ -594,9 +594,9 @@ export const Navbar: React.FC<NavbarProps> = ({
                   padding: '6px 12px',
                   fontSize: '0.74rem',
                   fontWeight: 800,
-                  background: isAgentDrawerOpen ? '#ef4444' : '#09090b',
-                  border: '1px solid #ef4444',
-                  color: isAgentDrawerOpen ? '#000000' : '#ffffff',
+                  background: isAgentDrawerOpen ? '#34b889' : '#15191d',
+                  border: '1px solid #34b889',
+                  color: isAgentDrawerOpen ? '#0f1215' : '#ffffff',
                   display: 'flex',
                   alignItems: 'center',
                   gap: '5px',
@@ -604,7 +604,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 }}
                 title="Abrir panel del Agente Inversor IA"
               >
-                <Sparkles size={14} color={isAgentDrawerOpen ? '#000000' : '#ef4444'} />
+                <Sparkles size={14} color={isAgentDrawerOpen ? '#0f1215' : '#34b889'} />
                 Agente IA
               </button>
             )}
@@ -617,7 +617,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 display: 'flex',
                 alignItems: 'center',
                 gap: '8px',
-                background: '#09090b',
+                background: '#15191d',
                 padding: '4px 10px',
                 borderRadius: '0px',
                 border: '1px solid var(--border-subtle)',
@@ -629,7 +629,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   width: '7px',
                   height: '7px',
                   borderRadius: '0px',
-                  background: isMarketOpen ? '#ef4444' : '#8e8e98',
+                  background: isMarketOpen ? '#34b889' : '#8e8e98',
                 }}
               />
               <div>
@@ -656,7 +656,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   display: 'flex',
                   alignItems: 'center',
                   gap: '8px',
-                  background: '#09090b',
+                  background: '#15191d',
                   padding: '4px 10px',
                   borderRadius: '0px',
                   border: '1px solid var(--border-subtle)',
@@ -668,8 +668,8 @@ export const Navbar: React.FC<NavbarProps> = ({
                     width: '28px',
                     height: '28px',
                     borderRadius: '0px',
-                    background: isAdmin ? '#ef4444' : '#ffffff',
-                    color: '#000000',
+                    background: isAdmin ? '#34b889' : '#ffffff',
+                    color: '#0f1215',
                     fontWeight: 900,
                     fontSize: '0.74rem',
                     display: 'flex',
@@ -697,7 +697,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     className="font-mono"
                     style={{
                       fontSize: '0.6rem',
-                      color: '#ef4444',
+                      color: '#34b889',
                       fontWeight: 800,
                     }}
                   >
@@ -737,7 +737,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         <div
           className="hide-scrollbar"
           style={{
-            background: '#09090b',
+            background: '#15191d',
             borderTop: '1px solid rgba(255, 255, 255, 0.1)',
             padding: isMobile ? '4px 12px' : '4px 24px',
             display: 'flex',

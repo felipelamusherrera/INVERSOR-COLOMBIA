@@ -39,7 +39,7 @@ function getActiveAlertsCount(): number {
 }
 
 /**
- * Vista móvil "Perfil" (Cinematic Noir 0px + Carmesí #ef4444).
+ * Vista móvil "Perfil" (Cinematic Noir 0px + Carmesí #34b889).
  */
 export const MobileProfileView: React.FC<MobileProfileViewProps> = ({
   stocksCount,
@@ -126,9 +126,9 @@ export const MobileProfileView: React.FC<MobileProfileViewProps> = ({
         style={{
           padding: '20px 18px',
           marginBottom: '16px',
-          background: '#09090b',
+          background: '#15191d',
           border: '1px solid rgba(255, 255, 255, 0.16)',
-          borderTop: '2px solid #ef4444',
+          borderTop: '2px solid #34b889',
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: '14px', marginBottom: '16px' }}>
@@ -137,8 +137,8 @@ export const MobileProfileView: React.FC<MobileProfileViewProps> = ({
             style={{
               width: '54px',
               height: '54px',
-              background: '#ef4444',
-              color: '#000000',
+              background: '#34b889',
+              color: '#0f1215',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -183,8 +183,8 @@ export const MobileProfileView: React.FC<MobileProfileViewProps> = ({
                   letterSpacing: '0.08em',
                   textTransform: 'uppercase',
                   fontWeight: 800,
-                  color: '#ef4444',
-                  border: '1px solid rgba(239, 68, 68, 0.45)',
+                  color: '#34b889',
+                  border: '1px solid rgba(52, 184, 137, 0.45)',
                   padding: '2px 7px',
                 }}
               >
@@ -221,7 +221,7 @@ export const MobileProfileView: React.FC<MobileProfileViewProps> = ({
             fontWeight: 700,
           }}
         >
-          <KeyRound size={14} color="#ef4444" />
+          <KeyRound size={14} color="#34b889" />
           Seguridad y Contraseña
         </button>
       </div>
@@ -232,7 +232,7 @@ export const MobileProfileView: React.FC<MobileProfileViewProps> = ({
           display: 'grid',
           gridTemplateColumns: 'repeat(3, 1fr)',
           border: '1px solid rgba(255, 255, 255, 0.14)',
-          background: '#09090b',
+          background: '#15191d',
           marginBottom: '20px',
         }}
       >
@@ -252,7 +252,7 @@ export const MobileProfileView: React.FC<MobileProfileViewProps> = ({
             <div className="font-mono" style={{ fontSize: '1.22rem', fontWeight: 900, color: '#ffffff' }}>
               {metric.value}
             </div>
-            <div className="font-mono" style={{ fontSize: '0.62rem', color: '#ef4444', marginTop: '3px', fontWeight: 700, letterSpacing: '0.12em' }}>
+            <div className="font-mono" style={{ fontSize: '0.62rem', color: '#34b889', marginTop: '3px', fontWeight: 700, letterSpacing: '0.12em' }}>
               {metric.label}
             </div>
           </div>
@@ -267,7 +267,7 @@ export const MobileProfileView: React.FC<MobileProfileViewProps> = ({
           fontWeight: 800,
           textTransform: 'uppercase',
           letterSpacing: '0.14em',
-          color: '#ef4444',
+          color: '#34b889',
           marginBottom: '8px',
         }}
       >
@@ -276,7 +276,7 @@ export const MobileProfileView: React.FC<MobileProfileViewProps> = ({
 
       <div
         style={{
-          background: '#09090b',
+          background: '#15191d',
           border: '1px solid rgba(255, 255, 255, 0.12)',
           marginBottom: '20px',
         }}
@@ -298,7 +298,7 @@ export const MobileProfileView: React.FC<MobileProfileViewProps> = ({
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-            <User size={17} color="#ef4444" />
+            <User size={17} color="#34b889" />
             <div>
               <div style={{ fontSize: '0.86rem', fontWeight: 700 }}>Información Personal</div>
               <div style={{ fontSize: '0.72rem', color: '#71717a' }}>
@@ -320,21 +320,21 @@ export const MobileProfileView: React.FC<MobileProfileViewProps> = ({
               gap: '8px',
               fontSize: '0.74rem',
               color: '#a1a1aa',
-              background: '#000000',
+              background: '#0f1215',
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <Mail size={13} color="#ef4444" />
+              <Mail size={13} color="#34b889" />
               <span>{profile?.email || user?.email || '—'}</span>
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <FileText size={13} color="#ef4444" />
+              <FileText size={13} color="#34b889" />
               <span>
                 {profile?.document_type || 'ID'}: {profile?.document_number || 'No registrado'}
               </span>
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <Phone size={13} color="#ef4444" />
+              <Phone size={13} color="#34b889" />
               <span>{profile?.phone || 'No registrado'}</span>
             </div>
           </div>
@@ -349,7 +349,7 @@ export const MobileProfileView: React.FC<MobileProfileViewProps> = ({
           fontWeight: 800,
           textTransform: 'uppercase',
           letterSpacing: '0.14em',
-          color: '#ef4444',
+          color: '#34b889',
           marginBottom: '8px',
         }}
       >
@@ -358,7 +358,7 @@ export const MobileProfileView: React.FC<MobileProfileViewProps> = ({
 
       <div
         style={{
-          background: '#09090b',
+          background: '#15191d',
           border: '1px solid rgba(255, 255, 255, 0.12)',
           marginBottom: '20px',
         }}
@@ -385,7 +385,7 @@ export const MobileProfileView: React.FC<MobileProfileViewProps> = ({
               }}
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                <Icon size={17} color="#ef4444" />
+                <Icon size={17} color="#34b889" />
                 <div>
                   <div style={{ fontSize: '0.86rem', fontWeight: 700 }}>{item.title}</div>
                   <div style={{ fontSize: '0.72rem', color: '#71717a' }}>{item.subtitle}</div>
@@ -402,9 +402,9 @@ export const MobileProfileView: React.FC<MobileProfileViewProps> = ({
             onClick={() => onNavigateTab('user-admin')}
             style={{
               width: '100%',
-              background: 'rgba(239, 68, 68, 0.08)',
+              background: 'rgba(52, 184, 137, 0.08)',
               border: 'none',
-              borderTop: '1px solid rgba(239, 68, 68, 0.35)',
+              borderTop: '1px solid rgba(52, 184, 137, 0.35)',
               padding: '13px 16px',
               display: 'flex',
               alignItems: 'center',
@@ -415,9 +415,9 @@ export const MobileProfileView: React.FC<MobileProfileViewProps> = ({
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-              <Users size={17} color="#ef4444" />
+              <Users size={17} color="#34b889" />
               <div>
-                <div style={{ fontSize: '0.86rem', fontWeight: 800, color: '#ef4444' }}>
+                <div style={{ fontSize: '0.86rem', fontWeight: 800, color: '#34b889' }}>
                   Gestión de Usuarios (Admin)
                 </div>
                 <div style={{ fontSize: '0.72rem', color: '#a1a1aa' }}>
@@ -425,7 +425,7 @@ export const MobileProfileView: React.FC<MobileProfileViewProps> = ({
                 </div>
               </div>
             </div>
-            <ChevronRight size={16} color="#ef4444" />
+            <ChevronRight size={16} color="#34b889" />
           </button>
         )}
       </div>
@@ -438,9 +438,9 @@ export const MobileProfileView: React.FC<MobileProfileViewProps> = ({
         style={{
           width: '100%',
           padding: '13px 16px',
-          background: '#000000',
-          border: '1px solid #ef4444',
-          color: '#ef4444',
+          background: '#0f1215',
+          border: '1px solid #34b889',
+          color: '#34b889',
           fontSize: '0.78rem',
           fontWeight: 800,
           letterSpacing: '0.1em',
