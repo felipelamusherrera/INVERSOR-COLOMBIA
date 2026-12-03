@@ -20,7 +20,10 @@ import { Toaster, toast } from 'sonner';
 import { AlertCircle, RefreshCw, Database, ShieldCheck, ShieldAlert } from 'lucide-react';
 import { PasswordResetModal } from './components/PasswordResetModal';
 import { MobileBottomNav } from './components/MobileBottomNav';
-import { ViewportProvider } from './context/ViewportContext';
+import { MobileSplashScreen } from './components/MobileSplashScreen';
+import { MobileMarketStatus } from './components/MobileMarketStatus';
+import { MobileProfileView } from './components/MobileProfileView';
+import { ViewportProvider, useViewport } from './context/ViewportContext';
 
 export type MainTabType = 
   | 'dashboard' 
@@ -31,9 +34,12 @@ export type MainTabType =
   | 'detail' 
   | 'peers' 
   | 'watchlist'
+  | 'status'
+  | 'profile'
   | 'user-admin';
 
 function AppContent() {
+  const { isMobile } = useViewport();
   const { 
     user, 
     profile, 
@@ -300,6 +306,9 @@ function AppContent() {
 
   // 1. PANTALLA DE CARGA DE SESIÓN
   if (authLoading) {
+    if (isMobile) {
+      return <MobileSplashScreen variant="splash" />;
+    }
     return (
       <div style={{
         minHeight: '100vh',
@@ -455,19 +464,27 @@ function AppContent() {
       {/* Contenedor Principal de Vistas */}
       <main className="main-content">
         {loading && stocks.length === 0 ? (
-          <div style={{
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-            justifyContent: 'center',
-            height: '60vh',
-            gap: '16px'
-          }}>
-            <RefreshCw size={36} className="animate-spin" color="var(--accent-cyan)" />
-            <div style={{ color: 'var(--text-secondary)', fontSize: '0.95rem' }}>
-              Cargando métricas de mercado en tiempo real desde Supabase...
+          isMobile ? (
+            <MobileSplashScreen
+              variant="loading"
+              title="Preparando tu sesión..."
+              subtitle="Sincronizando tu cartera y mercado en tiempo real"
+            />
+          ) : (
+            <div style={{
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              justifyContent: 'center',
+              height: '60vh',
+              gap: '16px'
+            }}>
+              <RefreshCw size={36} className="animate-spin" color="var(--accent-cyan)" />
+              <div style={{ color: 'var(--text-secondary)', fontSize: '0.95rem' }}>
+                Cargando métricas de mercado en tiempo real desde Supabase...
+              </div>
             </div>
-          </div>
+          )
         ) : error && stocks.length === 0 ? (
           <div style={{
             maxWidth: '600px',
@@ -571,6 +588,25 @@ function AppContent() {
                     'portfolio_audit'
                   )
                 }
+              />
+            )}
+
+            {/* 7.1. Estado del Mercado en Vivo (Arquitectura móvil inspirada en Skyward Status) */}
+            {currentTab === 'status' && (
+              <MobileMarketStatus
+                stocks={stocks}
+                onSelectStock={handleSelectStock}
+                snapshotDate={snapshotDate}
+              />
+            )}
+
+            {/* 7.2. Perfil y Centro de Módulos Móvil (Arquitectura móvil inspirada en Skyward Profile) */}
+            {currentTab === 'profile' && (
+              <MobileProfileView
+                stocksCount={stocks.length}
+                watchlistCount={watchlist.length}
+                onNavigateTab={(tab) => setCurrentTab(tab as MainTabType)}
+                onOpenAgentDrawer={() => setIsAgentDrawerOpen(true)}
               />
             )}
 

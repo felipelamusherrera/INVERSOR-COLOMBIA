@@ -381,6 +381,22 @@ body {
   animation: spin 1s linear infinite;
 }
 
+@keyframes mobileLoadingSlide {
+  0% { transform: translateX(-100%); }
+  50% { transform: translateX(85%); }
+  100% { transform: translateX(190%); }
+}
+
+.mobile-loading-bar {
+  animation: mobileLoadingSlide 1.45s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@media (max-width: 767px) {
+  button, a {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
 /* ============================================================
    SISTEMA ADAPTATIVO MULTI-DISPOSITIVO (PC, TABLET Y CELULAR)
    ============================================================ */

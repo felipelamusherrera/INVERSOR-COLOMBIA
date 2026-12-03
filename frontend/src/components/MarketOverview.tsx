@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useMemo } from 'react';
 import { 
   Sparkles, 
   TrendingUp, 
@@ -6,10 +6,13 @@ import {
   Zap, 
   Layers, 
   ChevronRight, 
-  DollarSign
+  DollarSign,
+  ArrowLeftRight,
+  Search
 } from 'lucide-react';
 import type { StockRecord } from '../types/stock';
 import { calculateFactorGrades } from '../utils/quantRatings';
+import { useViewport } from '../context/ViewportContext';
 
 interface MarketOverviewProps {
   stocks: StockRecord[];
@@ -24,6 +27,10 @@ export const MarketOverview: React.FC<MarketOverviewProps> = ({
   onGoToScreener,
   snapshotDate
 }) => {
+  const { isMobile } = useViewport();
+  const [mobileFocusMode, setMobileFocusMode] = useState<'value' | 'quality' | 'momentum'>('value');
+  const [quickSwapFlipped, setQuickSwapFlipped] = useState(false);
+
   // 1. Top Value (Menor PEG > 0)
   const topValue = [...stocks]
     .filter(s => s.peg !== undefined && s.peg !== null && s.peg > 0 && s.pe !== undefined && s.pe > 0)
@@ -62,6 +69,280 @@ export const MarketOverview: React.FC<MarketOverviewProps> = ({
     count: sectorMap[sec].count,
     avgChange: sectorMap[sec].count > 0 ? sectorMap[sec].totalReturn / sectorMap[sec].count : 0
   })).sort((a, b) => b.count - a.count);
+
+  const mobileFeaturedList = useMemo(() => {
+    if (mobileFocusMode === 'quality') return topRoic;
+    if (mobileFocusMode === 'momentum') return technicalPicks.length > 0 ? technicalPicks : topGrowth;
+    return topValue;
+  }, [mobileFocusMode, topValue, topRoic, technicalPicks, topGrowth]);
+
+  const featuredPair = useMemo(() => {
+    const first = mobileFeaturedList[0] || stocks[0] || null;
+    const second = mobileFeaturedList[1] || stocks[1] || null;
+    return quickSwapFlipped ? [second, first] : [first, second];
+  }, [mobileFeaturedList, stocks, quickSwapFlipped]);
+
+  // VISTA MÓVIL CLEAN-ROOM (Inspirada en Home "Where Are You Going?" de Skyward)
+  if (isMobile) {
+    const [leftStock, rightStock] = featuredPair;
+    return (
+      <div style={{ maxWidth: '720px', margin: '0 auto', padding: '14px 14px 28px 14px' }} className="animate-fade-in">
+        {/* Cabecera limpia */}
+        <div style={{ marginBottom: '14px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '6px' }}>
+            <span style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '5px',
+              background: 'var(--accent-green-bg)',
+              color: 'var(--accent-green)',
+              padding: '3px 9px',
+              borderRadius: '999px',
+              fontSize: '0.68rem',
+              fontWeight: 800,
+              border: '1px solid var(--accent-green-border)'
+            }}>
+              <Sparkles size={11} />
+              PRO QUANT · {stocks.length} ACTIVOS
+            </span>
+            <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>
+              {snapshotDate || 'Hoy'}
+            </span>
+          </div>
+          <h1 style={{ fontSize: '1.38rem', fontWeight: 800, color: '#f8fafc', letterSpacing: '-0.025em', lineHeight: 1.2, margin: 0 }}>
+            ¿Qué acción analizamos hoy?
+          </h1>
+        </div>
+
+        {/* Tarjeta Principal Elevada (Patrón Skyward Search / Route Card) */}
+        <div
+          className="glass-panel"
+          style={{
+            padding: '16px',
+            borderRadius: '18px',
+            marginBottom: '20px',
+            background: 'linear-gradient(160deg, rgba(16, 26, 46, 0.95) 0%, rgba(10, 15, 28, 0.98) 100%)',
+            border: '1px solid rgba(255, 255, 255, 0.1)',
+            boxShadow: '0 14px 36px rgba(0, 0, 0, 0.48)'
+          }}
+        >
+          {/* Selector segmentado 3 vías (Valor · Calidad · Momentum) */}
+          <div style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(3, 1fr)',
+            gap: '4px',
+            background: 'rgba(4, 9, 20, 0.78)',
+            padding: '4px',
+            borderRadius: '12px',
+            border: '1px solid var(--border-subtle)',
+            marginBottom: '14px'
+          }}>
+            {[
+              { id: 'value' as const, label: 'Valor (PEG)' },
+              { id: 'quality' as const, label: 'Calidad (ROIC)' },
+              { id: 'momentum' as const, label: 'Momentum' },
+            ].map((pill) => {
+              const active = mobileFocusMode === pill.id;
+              return (
+                <button
+                  key={pill.id}
+                  type="button"
+                  onClick={() => setMobileFocusMode(pill.id)}
+                  style={{
+                    padding: '8px 4px',
+                    borderRadius: '9px',
+                    border: 'none',
+                    background: active ? 'linear-gradient(135deg, rgba(16, 185, 129, 0.24), rgba(6, 182, 212, 0.24))' : 'transparent',
+                    color: active ? '#fff' : 'var(--text-muted)',
+                    fontSize: '0.74rem',
+                    fontWeight: active ? 800 : 600,
+                    cursor: 'pointer',
+                    transition: 'all 0.16s ease'
+                  }}
+                >
+                  {pill.label}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Tarjeta de Par Destacado con botón Swap (inspirado en DPS ⇄ CGK) */}
+          {leftStock && rightStock && (
+            <div style={{
+              position: 'relative',
+              display: 'grid',
+              gridTemplateColumns: '1fr 1fr',
+              gap: '10px',
+              marginBottom: '12px'
+            }}>
+              {[leftStock, rightStock].map((item, idx) => (
+                <button
+                  key={`${item.ticker}-${idx}`}
+                  type="button"
+                  onClick={() => onSelectStock(item)}
+                  style={{
+                    background: 'rgba(4, 9, 20, 0.72)',
+                    border: '1px solid var(--border-subtle)',
+                    borderRadius: '13px',
+                    padding: '12px',
+                    textAlign: 'left',
+                    cursor: 'pointer',
+                    minWidth: 0
+                  }}
+                >
+                  <div style={{ fontSize: '0.64rem', color: 'var(--text-muted)', fontWeight: 700, textTransform: 'uppercase' }}>
+                    {idx === 0 ? 'Líder #1' : 'Líder #2'}
+                  </div>
+                  <div className="font-mono" style={{ fontSize: '1.12rem', fontWeight: 900, color: '#fff', marginTop: '2px' }}>
+                    {item.ticker}
+                  </div>
+                  <div style={{ fontSize: '0.68rem', color: 'var(--text-secondary)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                    {item.company}
+                  </div>
+                  <div className="font-mono" style={{ fontSize: '0.78rem', fontWeight: 700, marginTop: '4px', color: (item.change_pct ?? 0) >= 0 ? 'var(--accent-green)' : 'var(--accent-red)' }}>
+                    ${(item.price ?? 0).toFixed(2)} ({(item.change_pct ?? 0) >= 0 ? '+' : ''}{(item.change_pct ?? 0).toFixed(1)}%)
+                  </div>
+                </button>
+              ))}
+
+              <button
+                type="button"
+                aria-label="Intercambiar líderes destacados"
+                onClick={() => setQuickSwapFlipped((prev) => !prev)}
+                style={{
+                  position: 'absolute',
+                  top: '50%',
+                  left: '50%',
+                  transform: 'translate(-50%, -50%)',
+                  width: '32px',
+                  height: '32px',
+                  borderRadius: '50%',
+                  background: 'linear-gradient(135deg, #10b981, #06b6d4)',
+                  border: '2px solid #091224',
+                  color: '#fff',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  cursor: 'pointer',
+                  boxShadow: '0 4px 12px rgba(6, 182, 212, 0.4)'
+                }}
+              >
+                <ArrowLeftRight size={14} />
+              </button>
+            </div>
+          )}
+
+          {/* CTA Primario Completo */}
+          <button
+            id="btn-explore-screener"
+            type="button"
+            className="btn btn-primary"
+            style={{ width: '100%', justifyContent: 'center', padding: '12px 16px', borderRadius: '12px', fontSize: '0.88rem', fontWeight: 800 }}
+            onClick={onGoToScreener}
+          >
+            <Search size={16} />
+            Explorar Screener Completo
+            <ChevronRight size={16} />
+          </button>
+        </div>
+
+        {/* Sección Acciones Destacadas (Patrón Popular Flight Routes) */}
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '10px' }}>
+          <h2 style={{ fontSize: '0.95rem', fontWeight: 800, color: '#f8fafc', margin: 0 }}>
+            Oportunidades Populares
+          </h2>
+          <button
+            type="button"
+            onClick={onGoToScreener}
+            style={{ background: 'transparent', border: 'none', color: 'var(--accent-cyan)', fontSize: '0.76rem', fontWeight: 700, cursor: 'pointer' }}
+          >
+            Ver todas →
+          </button>
+        </div>
+
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginBottom: '20px' }}>
+          {mobileFeaturedList.map((s) => {
+            const grades = calculateFactorGrades(s);
+            const metricLabel =
+              mobileFocusMode === 'quality'
+                ? `ROIC ${s.roic?.toFixed(1) ?? '—'}%`
+                : mobileFocusMode === 'momentum'
+                ? `RSI ${s.rsi?.toFixed(1) ?? '—'}`
+                : `PEG ${s.peg?.toFixed(2) ?? '—'}`;
+            return (
+              <button
+                key={s.ticker}
+                type="button"
+                onClick={() => onSelectStock(s)}
+                className="glass-panel"
+                style={{
+                  width: '100%',
+                  padding: '13px 14px',
+                  borderRadius: '14px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  gap: '10px',
+                  cursor: 'pointer',
+                  textAlign: 'left'
+                }}
+              >
+                <div style={{ minWidth: 0, flex: 1 }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                    <span className="font-mono" style={{ fontSize: '0.98rem', fontWeight: 900, color: '#fff' }}>
+                      {s.ticker}
+                    </span>
+                    <span className={`grade-badge grade-badge-sm grade-${grades.quantRating.startsWith('Fuerte C') || grades.quantRating === 'Compra' ? 'A' : grades.quantRating === 'Mantener' ? 'C' : 'F'}`}>
+                      {grades.quantScore}
+                    </span>
+                    <span className="font-mono" style={{ fontSize: '0.7rem', color: 'var(--accent-cyan)', fontWeight: 700 }}>
+                      {metricLabel}
+                    </span>
+                  </div>
+                  <div style={{ fontSize: '0.74rem', color: 'var(--text-secondary)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', marginTop: '2px' }}>
+                    {s.company}
+                  </div>
+                </div>
+
+                <div style={{ textAlign: 'right', flexShrink: 0 }}>
+                  <div className="font-mono" style={{ fontSize: '0.95rem', fontWeight: 800, color: '#fff' }}>
+                    ${(s.price ?? 0).toFixed(2)}
+                  </div>
+                  <div className="font-mono" style={{ fontSize: '0.74rem', fontWeight: 700, color: (s.change_pct ?? 0) >= 0 ? 'var(--accent-green)' : 'var(--accent-red)' }}>
+                    {(s.change_pct ?? 0) >= 0 ? '+' : ''}{(s.change_pct ?? 0).toFixed(2)}%
+                  </div>
+                </div>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Sectores Compactos en Móvil */}
+        <h2 style={{ fontSize: '0.95rem', fontWeight: 800, color: '#f8fafc', marginBottom: '10px' }}>
+          Pulso por Sector
+        </h2>
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
+          {sectors.slice(0, 6).map((sec) => (
+            <div
+              key={sec.name}
+              className="glass-panel"
+              style={{ padding: '10px 12px', borderRadius: '12px' }}
+            >
+              <div style={{ fontSize: '0.74rem', fontWeight: 700, color: '#fff', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                {sec.name}
+              </div>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: '4px' }}>
+                <span style={{ fontSize: '0.68rem', color: 'var(--text-muted)' }}>{sec.count} acc.</span>
+                <span className="font-mono" style={{ fontSize: '0.76rem', fontWeight: 800, color: sec.avgChange >= 0 ? 'var(--accent-green)' : 'var(--accent-red)' }}>
+                  {sec.avgChange >= 0 ? '+' : ''}{sec.avgChange.toFixed(2)}%
+                </span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div style={{ maxWidth: '1440px', margin: '0 auto', padding: 'var(--page-py, 24px) var(--page-px, 20px)' }} className="animate-fade-in">
